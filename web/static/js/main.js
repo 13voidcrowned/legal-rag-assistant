@@ -3,6 +3,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initSidebar();
   initTabs();
   initThresholdSlider();
   initSampleChips();
@@ -45,7 +46,7 @@ async function initStatusPill() {
     } else if (groqReady) {
       llmState = 'Groq ready';
     }
-    statusText.textContent = `Index ready · ${chunks} sections · ${llmState}`;
+    statusText.textContent = `${chunks} sections · ${llmState}`;
     if (dot && !ollamaOnline) {
       dot.classList.add('warn');
     }
@@ -55,33 +56,69 @@ async function initStatusPill() {
 }
 
 /* -------------------------------------------------------------
- * 1. Tab Navigation
+ * 1. Sidebar & Tab Navigation
  * ------------------------------------------------------------- */
-function initTabs() {
-  const tabBtns = document.querySelectorAll('.tab-btn');
-  const tabContents = document.querySelectorAll('.tab-content');
+function initSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  const backdrop = document.getElementById('sidebar-backdrop');
+  const openBtn = document.getElementById('sidebar-toggle');
+  const closeBtn = document.getElementById('sidebar-close');
+  if (!sidebar) return;
 
+  if (openBtn) {
+    openBtn.addEventListener('click', () => {
+      sidebar.classList.add('open');
+      if (backdrop) backdrop.classList.add('show');
+    });
+  }
+  if (closeBtn) closeBtn.addEventListener('click', closeMobileSidebar);
+  if (backdrop) backdrop.addEventListener('click', closeMobileSidebar);
+}
+
+function closeMobileSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  const backdrop = document.getElementById('sidebar-backdrop');
+  if (sidebar) sidebar.classList.remove('open');
+  if (backdrop) backdrop.classList.remove('show');
+}
+
+function initTabs() {
+  const tabBtns = document.querySelectorAll('.nav-item[data-tab]');
   tabBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      const targetTab = btn.getAttribute('data-tab');
-
-      tabBtns.forEach(b => b.classList.remove('active'));
-      tabContents.forEach(c => c.classList.remove('active'));
-
-      btn.classList.add('active');
-      const activeContent = document.getElementById(targetTab);
-      if (activeContent) {
-        activeContent.classList.add('active');
-      }
-
-      // Lazy load tab data if needed
-      if (targetTab === 'tab-eval') {
-        loadEvaluationData();
-      } else if (targetTab === 'tab-corpus') {
-        loadCorpusData();
-      }
+      activateTab(btn.getAttribute('data-tab'));
     });
   });
+}
+
+function activateTab(targetTab) {
+  const tabBtns = document.querySelectorAll('.nav-item[data-tab]');
+  const tabContents = document.querySelectorAll('.tab-content');
+  let activeBtn = null;
+
+  tabBtns.forEach(b => {
+    const isActive = b.getAttribute('data-tab') === targetTab;
+    b.classList.toggle('active', isActive);
+    if (isActive) activeBtn = b;
+  });
+
+  tabContents.forEach(c => {
+    c.classList.toggle('active', c.id === targetTab);
+  });
+
+  if (activeBtn) {
+    const title = activeBtn.getAttribute('data-title');
+    const topbarTitle = document.getElementById('topbar-title');
+    if (topbarTitle && title) topbarTitle.textContent = title;
+  }
+
+  if (targetTab === 'tab-eval') {
+    loadEvaluationData();
+  } else if (targetTab === 'tab-corpus') {
+    loadCorpusData();
+  }
+
+  closeMobileSidebar();
 }
 
 /* -------------------------------------------------------------
@@ -134,27 +171,75 @@ function initQueryAssistant() {
   const searchBtn = document.getElementById('btn-search');
   const queryInput = document.getElementById('user-query');
   const resultsContainer = document.getElementById('assistant-results');
+  const chatTab = document.getElementById('tab-assistant');
+  const chatScroll = document.getElementById('chat-scroll');
+  const newChatBtn = document.getElementById('new-chat-btn');
 
-  if (!searchBtn || !queryInput) return;
+  if (!searchBtn || !queryInput || !resultsContainer) return;
+
+  const initialWelcomeHtml = resultsContainer.innerHTML;
+
+  const scrollToBottom = () => {
+    if (chatScroll) {
+      requestAnimationFrame(() => {
+        chatScroll.scrollTop = chatScroll.scrollHeight;
+      });
+    }
+  };
+
+  const appendMessage = (role, html) => {
+    const message = document.createElement('div');
+    message.className = `message message-${role}`;
+    message.innerHTML = html;
+    resultsContainer.appendChild(message);
+    return message;
+  };
+
+  const resetChat = () => {
+    resultsContainer.innerHTML = initialWelcomeHtml;
+    if (chatTab) chatTab.classList.remove('has-messages');
+    queryInput.value = '';
+    if (chatScroll) chatScroll.scrollTop = 0;
+    queryInput.focus();
+  };
+
+  if (newChatBtn) {
+    newChatBtn.addEventListener('click', () => {
+      resetChat();
+      activateTab('tab-assistant');
+    });
+  }
 
   const executeQuery = async () => {
     const query = queryInput.value.trim();
     if (!query) return;
 
-    const actFilter = document.getElementById('act-filter').value;
-    const threshold = parseFloat(document.getElementById('threshold-slider').value);
+    const actFilterEl = document.getElementById('act-filter');
+    const thresholdEl = document.getElementById('threshold-slider');
     const providerSelect = document.getElementById('llm-provider');
+    const actFilter = actFilterEl ? actFilterEl.value : 'All';
+    const threshold = thresholdEl ? parseFloat(thresholdEl.value) : 0.55;
     const llmProvider = providerSelect ? providerSelect.value : 'ollama';
 
-    // Show loading state
+    if (chatTab && !chatTab.classList.contains('has-messages')) {
+      resultsContainer.innerHTML = '';
+      chatTab.classList.add('has-messages');
+    }
+
+    appendMessage('user', `<div class="user-bubble">${escapeHtml(query)}</div>`);
+    const assistantMessage = appendMessage(
+      'assistant',
+      `<div class="assistant-content">
+        <div class="assistant-loading">
+          <div class="typing-dots"><span></span><span></span><span></span></div>
+          <span>Searching statutory sections...</span>
+        </div>
+      </div>`
+    );
+
+    queryInput.value = '';
     searchBtn.disabled = true;
-    searchBtn.textContent = 'Searching...';
-    resultsContainer.innerHTML = `
-      <div class="result-placeholder">
-        <div class="spinner"></div>
-        <p>Embedding query with <code>all-MiniLM-L6-v2</code> and scoring the FAISS index...</p>
-      </div>
-    `;
+    scrollToBottom();
 
     try {
       const response = await fetch('/api/query', {
@@ -176,30 +261,32 @@ function initQueryAssistant() {
         throw new Error(data.error || 'Server error processing inquiry');
       }
 
-      renderAssistantResult(data);
+      assistantMessage.innerHTML = `<div class="assistant-content">${buildAssistantResultHtml(data)}</div>`;
     } catch (err) {
-      resultsContainer.innerHTML = `
-        <div class="guard-banner danger">
-          <div class="guard-title">Error executing query</div>
-          <p>${escapeHtml(err.message)}</p>
+      assistantMessage.innerHTML = `
+        <div class="assistant-content">
+          <div class="guard-banner danger">
+            <div class="guard-title">Error executing query</div>
+            <p>${escapeHtml(err.message)}</p>
+          </div>
         </div>
       `;
     } finally {
       searchBtn.disabled = false;
-      searchBtn.textContent = 'Search';
+      scrollToBottom();
     }
   };
 
   searchBtn.addEventListener('click', executeQuery);
   queryInput.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') {
+      e.preventDefault();
       executeQuery();
     }
   });
 }
 
-function renderAssistantResult(data) {
-  const container = document.getElementById('assistant-results');
+function buildAssistantResultHtml(data) {
   const conf = data.confidence || {};
   const isAccepted = data.is_accepted;
   const status = data.status || (isAccepted ? 'SUCCESS' : 'REJECTED');
@@ -294,8 +381,8 @@ function renderAssistantResult(data) {
   if (chunks.length > 0) {
     html += `
       <div class="context-section-title">
-        <span>Retrieved statutory context (${chunks.length})</span>
-        <span class="context-hint">Select a section to expand its text</span>
+        <span>Sources (${chunks.length})</span>
+        <span class="context-hint">Select a section to expand</span>
       </div>
     `;
 
@@ -319,7 +406,7 @@ function renderAssistantResult(data) {
     });
   }
 
-  container.innerHTML = html;
+  return html;
 }
 
 /* -------------------------------------------------------------

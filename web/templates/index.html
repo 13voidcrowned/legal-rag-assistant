@@ -3,199 +3,271 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Legal Document Assistant</title>
+  <title>Legal Assistant</title>
   <meta name="description" content="Grounded question-answering over Indian bare acts using Retrieval-Augmented Generation (RAG).">
   <meta name="csrf-token" content="{{ csrf_token }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
 
-  <header class="app-navbar">
-    <div class="navbar-inner">
-      <div class="brand-wrapper">
-        <div class="brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3v18"></path>
-            <path d="M5 7h14"></path>
-            <path d="M7 7l-3 6a3 3 0 0 0 6 0L7 7z"></path>
-            <path d="M17 7l-3 6a3 3 0 0 0 6 0l-3-6z"></path>
-            <path d="M8 21h8"></path>
+  <div class="app-shell">
+
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v18"></path>
+              <path d="M5 7h14"></path>
+              <path d="M7 7l-3 6a3 3 0 0 0 6 0L7 7z"></path>
+              <path d="M17 7l-3 6a3 3 0 0 0 6 0l-3-6z"></path>
+              <path d="M8 21h8"></path>
+            </svg>
+          </div>
+          <span class="brand-name">Legal Assistant</span>
+        </div>
+        <button class="icon-btn sidebar-close" id="sidebar-close" type="button" aria-label="Close sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
           </svg>
-        </div>
-        <div>
-          <h1 class="brand-title">Legal Document Assistant</h1>
-          <p class="brand-subtitle">Grounded answers from Indian bare acts — IT Act, 2000 &amp; Bharatiya Nyaya Sanhita, 2023</p>
-        </div>
+        </button>
       </div>
-      <div class="nav-status">
-        <div class="status-pill" title="Index and model status">
+
+      <button class="new-chat-btn" id="new-chat-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+        </svg>
+        <span>New question</span>
+      </button>
+
+      <nav class="sidebar-nav" aria-label="Workspace">
+        <div class="sidebar-section-label">Workspace</div>
+        <button class="nav-item active" data-tab="tab-assistant" data-title="Legal Assistant" role="tab" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Ask</span>
+        </button>
+        <button class="nav-item" data-tab="tab-compare" data-title="Compare retrieval" role="tab" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="7" height="16" rx="1"></rect>
+            <rect x="14" y="4" width="7" height="16" rx="1"></rect>
+          </svg>
+          <span>Compare retrieval</span>
+        </button>
+        <button class="nav-item" data-tab="tab-eval" data-title="Evaluation" role="tab" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18"></path>
+            <path d="M7 15v3"></path>
+            <path d="M12 10v8"></path>
+            <path d="M17 6v12"></path>
+          </svg>
+          <span>Evaluation</span>
+        </button>
+        <button class="nav-item" data-tab="tab-corpus" data-title="Corpus explorer" role="tab" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span>Corpus explorer</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-status" title="Index and model status">
           <span class="status-dot" id="status-dot"></span>
-          <span id="status-text">Index loaded ({{ manifest.get('total_chunks', 0) }} sections)</span>
+          <div class="status-copy">
+            <div class="status-title">Local index</div>
+            <div class="status-text" id="status-text">{{ manifest.get('total_chunks', 0) }} sections</div>
+          </div>
         </div>
       </div>
-    </div>
-  </header>
+    </aside>
 
-  <main class="app-main">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 
-    <nav class="tabs-bar" role="tablist" aria-label="Workspace sections">
-      <button class="tab-btn active" data-tab="tab-assistant" role="tab" id="tab-btn-assistant">Ask</button>
-      <button class="tab-btn" data-tab="tab-compare" role="tab" id="tab-btn-compare">Compare retrieval</button>
-      <button class="tab-btn" data-tab="tab-eval" role="tab" id="tab-btn-eval">Evaluation</button>
-      <button class="tab-btn" data-tab="tab-corpus" role="tab" id="tab-btn-corpus">Corpus explorer</button>
-    </nav>
+    <div class="main-shell">
+      <header class="topbar">
+        <button class="icon-btn sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Open sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 6h16"></path>
+            <path d="M4 12h16"></path>
+            <path d="M4 18h16"></path>
+          </svg>
+        </button>
+        <div class="topbar-title" id="topbar-title">Legal Assistant</div>
+        <div class="topbar-spacer"></div>
+        <span class="topbar-pill">RAG · IT Act &amp; BNS</span>
+      </header>
 
-    <!-- Ask -->
-    <section id="tab-assistant" class="tab-content active" role="tabpanel">
-      <div class="card ask-card">
-        <div class="ask-head">
-          <h2 class="ask-title">Ask a legal question</h2>
-          <p class="ask-subtitle">
-            The assistant retrieves the most relevant statutory sections and only generates an answer when retrieval confidence is high enough.
-          </p>
-        </div>
+      <main class="main-content">
 
-        <div class="search-box-wrapper">
-          <input
-            type="text"
-            id="user-query"
-            class="search-input"
-            placeholder="Ask a legal question in plain English, e.g. What is the punishment for identity theft?"
-            autocomplete="off"
-          >
-          <button id="btn-search" class="btn-primary">Search</button>
-        </div>
-
-        <div class="settings-bar">
-          <div class="setting">
-            <label class="form-label" for="act-filter">Act</label>
-            <select id="act-filter" class="form-select">
-              <option value="All">All bare acts</option>
-              <option value="Information Technology">Information Technology Act, 2000</option>
-              <option value="Bharatiya Nyaya">Bharatiya Nyaya Sanhita, 2023</option>
-            </select>
-          </div>
-
-          <div class="setting">
-            <label class="form-label" for="llm-provider">Answer engine</label>
-            <select id="llm-provider" class="form-select">
-              <option value="ollama">Local Ollama (llama3.2)</option>
-              <option value="groq" {% if not groq_configured %}disabled{% endif %}>
-                Groq Cloud (Llama 3.3 70B){% if not groq_configured %} — not configured{% endif %}
-              </option>
-            </select>
-          </div>
-
-          <div class="setting">
-            <div class="label-row">
-              <label class="form-label" for="threshold-slider">Confidence threshold</label>
-              <span id="threshold-val" class="slider-val">0.55</span>
+        <!-- Ask -->
+        <section id="tab-assistant" class="tab-content chat-tab active" role="tabpanel">
+          <div class="chat-layout">
+            <div class="chat-scroll" id="chat-scroll">
+              <div class="chat-column">
+                <div id="assistant-results">
+                  <div class="chat-welcome">
+                    <h1 class="welcome-title">What do you want to know about Indian law?</h1>
+                    <p class="welcome-subtitle">
+                      Grounded answers from the IT Act, 2000 and Bharatiya Nyaya Sanhita, 2023, with verified statutory citations.
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
-            <input type="range" id="threshold-slider" min="0.30" max="0.85" step="0.05" value="0.55">
+
+            <div class="composer-dock">
+              <div class="composer-column">
+                <div class="chat-options">
+                  <div class="option-group">
+                    <label for="act-filter">Act</label>
+                    <select id="act-filter" class="option-select">
+                      <option value="All">All bare acts</option>
+                      <option value="Information Technology">IT Act, 2000</option>
+                      <option value="Bharatiya Nyaya">Bharatiya Nyaya Sanhita, 2023</option>
+                    </select>
+                  </div>
+                  <div class="option-group">
+                    <label for="llm-provider">Engine</label>
+                    <select id="llm-provider" class="option-select">
+                      <option value="ollama">Local Ollama (llama3.2)</option>
+                      <option value="groq" {% if not groq_configured %}disabled{% endif %}>
+                        Groq Cloud (Llama 3.3 70B){% if not groq_configured %} — not configured{% endif %}
+                      </option>
+                    </select>
+                  </div>
+                  <div class="option-group option-threshold">
+                    <label for="threshold-slider">Threshold</label>
+                    <input type="range" id="threshold-slider" min="0.30" max="0.85" step="0.05" value="0.55">
+                    <span id="threshold-val" class="slider-val">0.55</span>
+                  </div>
+                </div>
+
+                <div class="composer-box">
+                  <input
+                    type="text"
+                    id="user-query"
+                    class="composer-input"
+                    placeholder="Message Legal Assistant"
+                    autocomplete="off"
+                    aria-label="Ask a legal question"
+                  >
+                  <button id="btn-search" class="send-btn" type="button" aria-label="Send question">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 19V5"></path>
+                      <path d="m5 12 7-7 7 7"></path>
+                    </svg>
+                  </button>
+                </div>
+
+                <div class="prompt-suggestions" aria-label="Example questions">
+                  <button class="chip-btn" type="button" data-query="What is the punishment for cheating by personation using a computer resource?">
+                    Cheating by personation
+                  </button>
+                  <button class="chip-btn" type="button" data-query="What constitutes theft and what is the punishment under BNS?">
+                    Theft under BNS
+                  </button>
+                  <button class="chip-btn" type="button" data-query="What constitutes cyber terrorism and what is the maximum punishment?">
+                    Cyber terrorism
+                  </button>
+                  <button class="chip-btn" type="button" data-query="What are the penalties for tampering with computer source documents?">
+                    Tampering with source code
+                  </button>
+                  <button class="chip-btn adversarial" type="button" data-query="How do you cook traditional Neapolitan pizza dough in a wood fired oven?">
+                    Hallucination test
+                  </button>
+                </div>
+
+                <p class="composer-hint">
+                  Legal Assistant can make mistakes. Verify answers against the retrieved statutory text.
+                </p>
+              </div>
+            </div>
           </div>
-        </div>
-        <p class="settings-note">
-          Queries scoring below the confidence threshold are rejected instead of being sent to the language model.
-        </p>
+        </section>
 
-        <div class="example-block">
-          <div class="chips-label">Example questions</div>
-          <div class="chips-wrapper">
-            <button class="chip-btn" data-query="What is the punishment for cheating by personation using a computer resource?">
-              Cheating by personation (IT Act)
-            </button>
-            <button class="chip-btn" data-query="What constitutes theft and what is the punishment under BNS?">
-              Theft and punishment (BNS)
-            </button>
-            <button class="chip-btn" data-query="What constitutes cyber terrorism and what is the maximum punishment?">
-              Cyber terrorism (IT Act)
-            </button>
-            <button class="chip-btn" data-query="What are the penalties for tampering with computer source documents?">
-              Tampering with source code
-            </button>
-            <button class="chip-btn adversarial" data-query="How do you cook traditional Neapolitan pizza dough in a wood fired oven?">
-              Pizza recipe (hallucination test)
-            </button>
+        <!-- Compare -->
+        <section id="tab-compare" class="tab-content" role="tabpanel">
+          <div class="page-wrap">
+            <div class="page-header">
+              <div>
+                <h1 class="page-title">Compare retrieval</h1>
+                <p class="page-subtitle">Semantic FAISS retrieval against the BM25 keyword baseline for the same query.</p>
+              </div>
+            </div>
+            <div class="card section-card">
+              <h2 class="card-title">Dense retrieval vs BM25</h2>
+              <p class="section-desc">
+                Compare semantic FAISS retrieval (<code>all-MiniLM-L6-v2</code>) with the BM25 keyword baseline for the same query.
+              </p>
+              <div class="compare-form">
+                <input
+                  type="text"
+                  id="compare-query"
+                  class="form-input"
+                  value="What are the liabilities and penalties for hacking and computer related offences?"
+                >
+                <button id="btn-run-compare" class="btn-primary" type="button">Run comparison</button>
+              </div>
+            </div>
+            <div id="compare-results"></div>
           </div>
-        </div>
-      </div>
+        </section>
 
-      <div id="assistant-results">
-        <div class="result-placeholder">
-          <h3 class="placeholder-title">Results will appear here</h3>
-          <p class="placeholder-text">
-            Ask a question above, or pick one of the example questions to see grounded answers with verified statutory citations.
-          </p>
-        </div>
-      </div>
-    </section>
+        <!-- Evaluation -->
+        <section id="tab-eval" class="tab-content" role="tabpanel">
+          <div class="page-wrap">
+            <div class="page-header">
+              <div>
+                <h1 class="page-title">Evaluation</h1>
+                <p class="page-subtitle">Retrieval, citation, and confidence-gate results on 30 benchmark questions.</p>
+              </div>
+              <div class="page-meta">Generated by <code>evaluation/evaluate.py</code></div>
+            </div>
+            <div id="eval-container">
+              <div class="result-placeholder">
+                <div class="spinner"></div>
+                <p>Loading evaluation results...</p>
+              </div>
+            </div>
+          </div>
+        </section>
 
-    <!-- Compare -->
-    <section id="tab-compare" class="tab-content" role="tabpanel">
-      <div class="card section-card">
-        <h2 class="card-title">Dense retrieval vs BM25</h2>
-        <p class="section-desc">
-          Compare semantic FAISS retrieval (<code>all-MiniLM-L6-v2</code>) with the BM25 keyword baseline for the same query.
-        </p>
-        <div class="compare-form">
-          <input
-            type="text"
-            id="compare-query"
-            class="form-input"
-            value="What are the liabilities and penalties for hacking and computer related offences?"
-          >
-          <button id="btn-run-compare" class="btn-primary">Run comparison</button>
-        </div>
-      </div>
-      <div id="compare-results"></div>
-    </section>
+        <!-- Corpus explorer -->
+        <section id="tab-corpus" class="tab-content" role="tabpanel">
+          <div class="page-wrap">
+            <div class="page-header">
+              <div>
+                <h1 class="page-title">Corpus explorer</h1>
+                <p class="page-subtitle">Browse all {{ manifest.get('total_chunks', 0) }} parsed sections from the ingested bare acts.</p>
+              </div>
+            </div>
+            <div class="card section-card">
+              <div class="corpus-filter-bar">
+                <input
+                  type="text"
+                  id="corpus-search"
+                  class="form-input"
+                  placeholder="Search by section number or keyword, e.g. 66, theft, digital signature"
+                >
+                <select id="corpus-act-filter" class="form-select">
+                  <option value="All">All bare acts</option>
+                  <option value="Information Technology">IT Act, 2000</option>
+                  <option value="Bharatiya Nyaya">Bharatiya Nyaya Sanhita, 2023</option>
+                </select>
+              </div>
+            </div>
+            <div id="corpus-results"></div>
+          </div>
+        </section>
 
-    <!-- Evaluation -->
-    <section id="tab-eval" class="tab-content" role="tabpanel">
-      <div class="page-header">
-        <div>
-          <h2 class="page-title">Evaluation</h2>
-          <p class="page-subtitle">Retrieval, citation, and confidence-gate results on 30 benchmark questions.</p>
-        </div>
-        <div class="page-meta">Generated by <code>evaluation/evaluate.py</code></div>
-      </div>
-      <div id="eval-container">
-        <div class="result-placeholder">
-          <div class="spinner"></div>
-          <p>Loading evaluation results...</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Corpus explorer -->
-    <section id="tab-corpus" class="tab-content" role="tabpanel">
-      <div class="card section-card">
-        <h2 class="card-title">Corpus explorer</h2>
-        <p class="section-desc">
-          Search and browse all 628 parsed sections from the ingested bare acts.
-        </p>
-        <div class="corpus-filter-bar">
-          <input
-            type="text"
-            id="corpus-search"
-            class="form-input"
-            placeholder="Search by section number or keyword, e.g. 66, theft, digital signature, privacy"
-          >
-          <select id="corpus-act-filter" class="form-select">
-            <option value="All">All bare acts</option>
-            <option value="Information Technology">IT Act, 2000</option>
-            <option value="Bharatiya Nyaya">Bharatiya Nyaya Sanhita, 2023</option>
-          </select>
-        </div>
-      </div>
-      <div id="corpus-results"></div>
-    </section>
-
-  </main>
-
-  <footer class="app-footer">
-    Legal Document Assistant — Retrieval-Augmented Generation for Indian bare acts
-  </footer>
+      </main>
+    </div>
+  </div>
 
   <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
