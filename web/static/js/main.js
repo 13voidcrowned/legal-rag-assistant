@@ -38,13 +38,17 @@ async function initStatusPill() {
     const chunks = data.total_chunks || 0;
     const ollamaOnline = data.providers && data.providers.ollama_available;
     const groqReady = data.providers && data.providers.groq_configured;
-    let llmState = 'LLM Offline';
+    const dot = document.getElementById('status-dot');
+    let llmState = 'LLM offline';
     if (ollamaOnline) {
-      llmState = 'Ollama Online';
+      llmState = 'Ollama online';
     } else if (groqReady) {
-      llmState = 'Groq Ready';
+      llmState = 'Groq ready';
     }
-    statusText.textContent = `FAISS Online (${chunks} Chunks) • ${llmState}`;
+    statusText.textContent = `Index ready · ${chunks} sections · ${llmState}`;
+    if (dot && !ollamaOnline) {
+      dot.classList.add('warn');
+    }
   } catch (_) {
     // Keep the server-rendered fallback text
   }
@@ -144,11 +148,11 @@ function initQueryAssistant() {
 
     // Show loading state
     searchBtn.disabled = true;
-    searchBtn.innerHTML = `<span>⏳ Searching & Evaluating...</span>`;
+    searchBtn.textContent = 'Searching...';
     resultsContainer.innerHTML = `
       <div class="result-placeholder">
-        <div class="placeholder-icon">⚖️</div>
-        <p>Embedding query with <code>all-MiniLM-L6-v2</code> and calculating cosine similarity across FAISS index...</p>
+        <div class="spinner"></div>
+        <p>Embedding query with <code>all-MiniLM-L6-v2</code> and scoring the FAISS index...</p>
       </div>
     `;
 
@@ -175,14 +179,14 @@ function initQueryAssistant() {
       renderAssistantResult(data);
     } catch (err) {
       resultsContainer.innerHTML = `
-        <div class="guard-banner">
-          <div class="guard-title">⚠️ Error Executing Query</div>
+        <div class="guard-banner danger">
+          <div class="guard-title">Error executing query</div>
           <p>${escapeHtml(err.message)}</p>
         </div>
       `;
     } finally {
       searchBtn.disabled = false;
-      searchBtn.innerHTML = `<span>🔍 Query Assistant</span>`;
+      searchBtn.textContent = 'Search';
     }
   };
 
@@ -207,18 +211,20 @@ function renderAssistantResult(data) {
 
   // 1. Confidence Banner
   const badgeClass = conf.badge_color || 'red';
-  const badgeIcon = badgeClass === 'green' ? '🟢' : (badgeClass === 'amber' ? '🟡' : '🔴');
-  const probStr = conf.calibrated_probability !== undefined ? ` | Calibrated Prob: <strong>${(conf.calibrated_probability * 100).toFixed(1)}%</strong>` : '';
-  const marginStr = conf.score_margin !== undefined ? ` | Margin: <strong>${conf.score_margin.toFixed(3)}</strong>` : '';
-  
+  const probStr = conf.calibrated_probability !== undefined
+    ? ` · Calibrated probability <strong>${(conf.calibrated_probability * 100).toFixed(1)}%</strong>`
+    : '';
+  const marginStr = conf.score_margin !== undefined
+    ? ` · Margin <strong>${conf.score_margin.toFixed(3)}</strong>`
+    : '';
+
   html += `
     <div class="confidence-banner ${badgeClass}">
       <div class="badge-label-group">
-        <span>${badgeIcon}</span>
-        <span>${conf.badge_label || 'CONFIDENCE EVALUATION'}</span>
+        <span>${escapeHtml(conf.badge_label || 'Confidence evaluation')}</span>
       </div>
       <div class="badge-meta">
-        Cosine Sim: <strong>${(conf.score || 0).toFixed(4)}</strong> | Calibrated θ: <strong>${(conf.threshold || 0.55).toFixed(2)}</strong>${probStr}${marginStr} | Latency: <strong>${data.execution_time_sec || 0}s</strong>
+        Cosine similarity <strong>${(conf.score || 0).toFixed(4)}</strong> · Threshold θ <strong>${(conf.threshold || 0.55).toFixed(2)}</strong>${probStr}${marginStr} · Latency <strong>${data.execution_time_sec || 0}s</strong>
       </div>
     </div>
   `;
@@ -226,12 +232,11 @@ function renderAssistantResult(data) {
   // 2. Explicit Error Handling
   if (status === 'ERROR') {
     html += `
-      <div class="guard-banner" style="border-left-color: #ef4444; background: rgba(239, 68, 68, 0.1);">
-        <div class="guard-title" style="color:#f87171;">❌ LLM Generation Failed</div>
-        <p style="margin-bottom: 8px;"><strong>Error:</strong> ${escapeHtml(data.error || 'Unknown generation error')}</p>
-        <p style="font-size: 0.85rem; opacity: 0.85;">
-          The system encountered a provider or execution error during synthesis. To preserve legal accuracy, no ungrounded answer is presented. 
-          The retrieved statutory provisions remain accessible below.
+      <div class="guard-banner danger">
+        <div class="guard-title">LLM generation failed</div>
+        <p><strong>Error:</strong> ${escapeHtml(data.error || 'Unknown generation error')}</p>
+        <p class="guard-note">
+          The system encountered a provider or execution error during synthesis. To preserve legal accuracy, no ungrounded answer is presented. The retrieved statutory provisions remain available below.
         </p>
       </div>
     `;
@@ -239,12 +244,11 @@ function renderAssistantResult(data) {
   // 3. Abstention Handling (Disagreement between retrieved sections)
   else if (status === 'ABSTAIN') {
     html += `
-      <div class="guard-banner" style="border-left-color: #f59e0b; background: rgba(245, 158, 11, 0.1);">
-        <div class="guard-title" style="color:#fbbf24;">⚖️ Disagreement Guard Triggered (Abstained from Generation)</div>
-        <p style="margin-bottom: 8px;"><strong>Reason:</strong> ${escapeHtml(conf.message || 'Retrieved sections show conflict or ambiguity.')}</p>
-        <p style="font-size: 0.85rem; opacity: 0.85;">
-          Top statutory provisions exhibit conflicting scopes without sufficient score margin to disambiguate. 
-          The assistant abstained to prevent misleading legal synthesis.
+      <div class="guard-banner warning">
+        <div class="guard-title">Disagreement guard triggered — generation abstained</div>
+        <p><strong>Reason:</strong> ${escapeHtml(conf.message || 'Retrieved sections show conflict or ambiguity.')}</p>
+        <p class="guard-note">
+          Top statutory provisions exhibit conflicting scopes without sufficient score margin to disambiguate. The assistant abstained to prevent misleading legal synthesis.
         </p>
       </div>
     `;
@@ -252,12 +256,11 @@ function renderAssistantResult(data) {
   // 4. Low Confidence / Rejected
   else if (!isAccepted) {
     html += `
-      <div class="guard-banner">
-        <div class="guard-title">🛡️ Hallucination Guard Triggered (Query Rejected)</div>
-        <p style="margin-bottom: 8px;"><strong>Reason:</strong> ${escapeHtml(conf.message || 'Low retrieval score.')}</p>
-        <p style="font-size: 0.85rem; opacity: 0.85;">
-          To preserve legal integrity and eliminate generative fabrication, the LLM synthesis was bypassed because 
-          retrieval similarity did not meet the calibrated safety threshold of θ = ${(conf.threshold || 0.55).toFixed(2)}.
+      <div class="guard-banner danger">
+        <div class="guard-title">Hallucination guard triggered — query rejected</div>
+        <p><strong>Reason:</strong> ${escapeHtml(conf.message || 'Low retrieval score.')}</p>
+        <p class="guard-note">
+          The LLM synthesis was bypassed because retrieval similarity did not meet the calibrated safety threshold of θ = ${(conf.threshold || 0.55).toFixed(2)}.
         </p>
       </div>
     `;
@@ -267,12 +270,12 @@ function renderAssistantResult(data) {
     // Verified Citations
     if (citations.length > 0) {
       html += `<div class="citations-group">`;
-      html += `<span style="font-size:0.85rem; color:#94a3b8; font-weight:600; margin-right:4px;">Verified Citations:</span>`;
+      html += `<span class="citations-label">Verified citations</span>`;
       citations.forEach(c => {
-        html += `<span class="citation-pill" title="Verified against retrieved statutory metadata">✓ ${escapeHtml(c)}</span>`;
+        html += `<span class="citation-pill" title="Verified against retrieved statutory metadata">${escapeHtml(c)}</span>`;
       });
       if (citationMeta.unverified_citations && citationMeta.unverified_citations.length > 0) {
-        html += `<span class="citation-pill" style="border-color:#ef4444; color:#f87171;" title="Citation did not match retrieved context">⚠️ Unverified: ${escapeHtml(citationMeta.unverified_citations.map(u => u.section_number).join(', '))}</span>`;
+        html += `<span class="citation-pill unverified" title="Citation did not match retrieved context">Unverified: ${escapeHtml(citationMeta.unverified_citations.map(u => u.section_number).join(', '))}</span>`;
       }
       html += `</div>`;
     }
@@ -291,8 +294,8 @@ function renderAssistantResult(data) {
   if (chunks.length > 0) {
     html += `
       <div class="context-section-title">
-        <span>Retrieved Statutory Context (${chunks.length} Chunks)</span>
-        <span style="font-size:0.75rem; text-transform:none; color:var(--text-dim);">Click chunk to expand excerpt</span>
+        <span>Retrieved statutory context (${chunks.length})</span>
+        <span class="context-hint">Select a section to expand its text</span>
       </div>
     `;
 
@@ -302,14 +305,14 @@ function renderAssistantResult(data) {
         <div class="chunk-card ${openClass}">
           <div class="chunk-header">
             <div class="chunk-title-wrap">
-              <span class="chunk-badge">Chunk #${idx+1}</span>
-              <span class="chunk-name">${escapeHtml(c.act_name)} • ${escapeHtml(c.section_number)}: ${escapeHtml(c.section_title)}</span>
+              <span class="chunk-badge">#${idx + 1}</span>
+              <span class="chunk-name">${escapeHtml(c.act_name)} · ${escapeHtml(c.section_number)}: ${escapeHtml(c.section_title)}</span>
             </div>
-            <div class="chunk-score">Cosine Sim: ${(c.score || 0).toFixed(4)}</div>
+            <div class="chunk-score">Cosine ${(c.score || 0).toFixed(4)}</div>
           </div>
           <div class="chunk-body">
-            <div style="color: var(--gold-light); margin-bottom: 6px;">📍 ${escapeHtml(c.act_name)} | Pages ${c.page_start}-${c.page_end} | ID: ${escapeHtml(c.chunk_id || '')}</div>
-${escapeHtml(c.raw_body || c.content || '')}
+            <div class="chunk-meta">${escapeHtml(c.act_name)} · Pages ${c.page_start}–${c.page_end} · ID ${escapeHtml(c.chunk_id || '')}</div>
+            ${escapeHtml(c.raw_body || c.content || '')}
           </div>
         </div>
       `;
@@ -334,8 +337,8 @@ function initCompareView() {
     if (!q) return;
 
     btn.disabled = true;
-    btn.textContent = 'Comparing...';
-    resultsArea.innerHTML = `<div class="result-placeholder"><p>Executing parallel Dense FAISS and Sparse BM25 queries...</p></div>`;
+    btn.textContent = 'Running...';
+    resultsArea.innerHTML = `<div class="result-placeholder"><div class="spinner"></div><p>Running dense and BM25 retrieval in parallel...</p></div>`;
 
     try {
       const resp = await fetch('/api/compare', {
@@ -360,20 +363,19 @@ function initCompareView() {
       html += `
         <div>
           <div class="col-header dense">
-            <div class="col-title dense">🟢 Dense Vector Retrieval (RAG)</div>
-            <div class="col-sub">Model: all-MiniLM-L6-v2 (384d) • Latency: ${data.dense.latency_ms} ms</div>
+            <div class="col-title dense">Dense vector retrieval (RAG)</div>
+            <div class="col-sub">Model: all-MiniLM-L6-v2 (384d) · Latency: ${data.dense.latency_ms} ms</div>
           </div>
       `;
       denseResults.forEach((c, i) => {
         html += `
-          <div class="card" style="margin-bottom:12px; padding:14px;">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <strong style="color:var(--gold-light);">#${i+1} ${escapeHtml(c.section_number)}</strong>
-              <span class="chunk-score">Cosine: ${c.score.toFixed(4)}</span>
+          <div class="card compare-card">
+            <div class="compare-card-head">
+              <span class="compare-card-section">#${i + 1} · ${escapeHtml(c.section_number)} ${escapeHtml(c.section_title)}</span>
+              <span class="chunk-score">Cosine ${c.score.toFixed(4)}</span>
             </div>
-            <div style="font-size:0.85rem; font-weight:600; color:#fff; margin: 4px 0;">${escapeHtml(c.section_title)}</div>
-            <div style="font-size:0.75rem; color:var(--text-dim); margin-bottom:8px;">${escapeHtml(c.act_name)}</div>
-            <div style="font-size:0.8rem; color:var(--text-muted); line-height:1.5;">${escapeHtml((c.raw_body || '').slice(0, 200))}...</div>
+            <div class="compare-card-act">${escapeHtml(c.act_name)}</div>
+            <div class="compare-card-body">${escapeHtml((c.raw_body || '').slice(0, 200))}...</div>
           </div>
         `;
       });
@@ -383,20 +385,19 @@ function initCompareView() {
       html += `
         <div>
           <div class="col-header bm25">
-            <div class="col-title bm25">🔵 Sparse Keyword Baseline (BM25)</div>
-            <div class="col-sub">Algorithm: BM25Okapi • Latency: ${data.bm25.latency_ms} ms</div>
+            <div class="col-title bm25">Sparse keyword baseline (BM25)</div>
+            <div class="col-sub">Algorithm: BM25Okapi · Latency: ${data.bm25.latency_ms} ms</div>
           </div>
       `;
       bm25Results.forEach((c, i) => {
         html += `
-          <div class="card" style="margin-bottom:12px; padding:14px;">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <strong style="color:var(--cyan);">#${i+1} ${escapeHtml(c.section_number)}</strong>
-              <span class="chunk-score">BM25: ${c.score.toFixed(2)}</span>
+          <div class="card compare-card">
+            <div class="compare-card-head">
+              <span class="compare-card-section">#${i + 1} · ${escapeHtml(c.section_number)} ${escapeHtml(c.section_title)}</span>
+              <span class="chunk-score">BM25 ${c.score.toFixed(2)}</span>
             </div>
-            <div style="font-size:0.85rem; font-weight:600; color:#fff; margin: 4px 0;">${escapeHtml(c.section_title)}</div>
-            <div style="font-size:0.75rem; color:var(--text-dim); margin-bottom:8px;">${escapeHtml(c.act_name)}</div>
-            <div style="font-size:0.8rem; color:var(--text-muted); line-height:1.5;">${escapeHtml((c.raw_body || '').slice(0, 200))}...</div>
+            <div class="compare-card-act">${escapeHtml(c.act_name)}</div>
+            <div class="compare-card-body">${escapeHtml((c.raw_body || '').slice(0, 200))}...</div>
           </div>
         `;
       });
@@ -404,10 +405,10 @@ function initCompareView() {
 
       resultsArea.innerHTML = html;
     } catch (err) {
-      resultsArea.innerHTML = `<div class="guard-banner"><p>Error: ${escapeHtml(err.message)}</p></div>`;
+      resultsArea.innerHTML = `<div class="guard-banner danger"><div class="guard-title">Comparison failed</div><p>${escapeHtml(err.message)}</p></div>`;
     } finally {
       btn.disabled = false;
-      btn.textContent = '⚡ Run Comparison';
+      btn.textContent = 'Run comparison';
     }
   });
 }
@@ -456,10 +457,10 @@ async function loadEvaluationData() {
       </div>
 
       <!-- Experiment 1 Table -->
-      <div class="card" style="margin-bottom:24px;">
-        <h3 class="card-title"><span class="card-title-icon">🔬</span> Experiment 1: RAG Dense vs BM25 Keyword Search Baseline</h3>
-        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">
-          Evaluates retrieval performance across 25 in-domain legal questions from IT Act and Bharatiya Nyaya Sanhita.
+      <div class="card section-card">
+        <h3 class="card-title">Experiment 1 — RAG dense vs BM25 keyword baseline</h3>
+        <p class="section-desc">
+          Evaluates retrieval performance across 25 in-domain legal questions from the IT Act and Bharatiya Nyaya Sanhita.
         </p>
         <table class="table-custom">
           <thead>
@@ -486,14 +487,14 @@ async function loadEvaluationData() {
           </tbody>
         </table>
         <div class="callout-box">
-          💡 <strong>Key Takeaway:</strong> Dense semantic retrieval delivers a <strong>+${exp1.improvement_hit_at_3}% improvement</strong> in Hit@3 over BM25, excelling in queries using natural language synonyms where exact statutory words were not present.
+          <strong>Key takeaway:</strong> Dense semantic retrieval delivers a <strong>+${exp1.improvement_hit_at_3}% improvement</strong> in Hit@3 over BM25, excelling on queries that use natural-language synonyms where exact statutory words are absent.
         </div>
       </div>
 
       <!-- Experiment 2 Table -->
-      <div class="card" style="margin-bottom:24px;">
-        <h3 class="card-title"><span class="card-title-icon">🔬</span> Experiment 2: Embedding Model Ablation Study</h3>
-        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">
+      <div class="card section-card">
+        <h3 class="card-title">Experiment 2 — Embedding model ablation study</h3>
+        <p class="section-desc">
           Compares bi-encoder sentence-transformers against domain-tuned masked language models.
         </p>
         <table class="table-custom">
@@ -527,15 +528,15 @@ async function loadEvaluationData() {
           </tbody>
         </table>
         <div class="callout-box">
-          💡 <strong>Key Takeaway:</strong> <code>all-MiniLM-L6-v2</code> achieves <strong>92.0% Hit@3</strong> compared to 44.0% for raw <code>Legal-BERT</code> because sentence-transformers are fine-tuned with contrastive loss for cosine distance ranking.
+          <strong>Key takeaway:</strong> <code>all-MiniLM-L6-v2</code> achieves <strong>92.0% Hit@3</strong> compared to 44.0% for raw <code>Legal-BERT</code>, because sentence-transformer models are trained with contrastive loss for cosine-distance ranking.
         </div>
       </div>
 
       <!-- Experiment 3 Table -->
-      <div class="card">
-        <h3 class="card-title"><span class="card-title-icon">🔬</span> Experiment 3: Confidence Threshold Calibration</h3>
-        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">
-          Evaluates false-positive rate (hallucination vulnerability) and false-negative rate across 30 benchmark queries.
+      <div class="card section-card">
+        <h3 class="card-title">Experiment 3 — Confidence threshold calibration</h3>
+        <p class="section-desc">
+          Evaluates the false-positive rate (hallucination risk) and false-negative rate across 30 benchmark queries.
         </p>
         <table class="table-custom">
           <thead>
@@ -555,7 +556,7 @@ async function loadEvaluationData() {
     for (const [th, d] of Object.entries(exp3)) {
       const isDefault = th === '0.55';
       html += `
-        <tr style="${isDefault ? 'background: rgba(245, 158, 11, 0.05); font-weight:600;' : ''}">
+        <tr class="${isDefault ? 'row-highlight' : ''}">
           <td><strong>${th}</strong> ${isDefault ? '<span class="badge-tag highlight">Calibrated Default</span>' : ''}</td>
           <td>${d.FPR_percent}%</td>
           <td>${d.FNR_percent}%</td>
@@ -570,8 +571,8 @@ async function loadEvaluationData() {
     html += `
           </tbody>
         </table>
-        <div class="callout-box" style="border-left-color: var(--emerald);">
-          🎯 <strong>Calibration Result:</strong> The default threshold <strong>θ = 0.55</strong> achieves <strong>0.0% False Positive Rate</strong> and <strong>0.0% False Negative Rate</strong>, resulting in a perfect <strong>100% F1 score</strong>!
+        <div class="callout-box success">
+          <strong>Calibration result:</strong> The default threshold <strong>θ = 0.55</strong> achieves a <strong>0.0% false positive rate</strong> and <strong>0.0% false negative rate</strong>, resulting in a <strong>100% F1 score</strong>.
         </div>
       </div>
     `;
@@ -579,7 +580,7 @@ async function loadEvaluationData() {
     container.innerHTML = html;
     evalLoaded = true;
   } catch (err) {
-    container.innerHTML = `<div class="guard-banner"><p>Error loading evaluation data: ${escapeHtml(err.message)}</p></div>`;
+    container.innerHTML = `<div class="guard-banner danger"><div class="guard-title">Evaluation data unavailable</div><p>${escapeHtml(err.message)}</p></div>`;
   }
 }
 
@@ -595,7 +596,7 @@ async function loadCorpusData(search = '', act = 'All') {
   const container = document.getElementById('corpus-results');
   if (!container) return;
 
-  container.innerHTML = `<div class="result-placeholder"><p>Loading statutory sections...</p></div>`;
+  container.innerHTML = `<div class="result-placeholder"><div class="spinner"></div><p>Loading statutory sections...</p></div>`;
 
   try {
     const url = `/api/corpus?q=${encodeURIComponent(search)}&act=${encodeURIComponent(act)}&limit=30`;
@@ -605,7 +606,7 @@ async function loadCorpusData(search = '', act = 'All') {
       throw new Error(data.error || 'Failed to load corpus');
     }
 
-    let html = `<p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">Displaying <strong>${data.displayed}</strong> of <strong>${data.total_matches}</strong> matching sections:</p>`;
+    let html = `<p class="section-desc">Showing <strong>${data.displayed}</strong> of <strong>${data.total_matches}</strong> matching sections.</p>`;
     html += `<div class="corpus-list">`;
 
     data.chunks.forEach(c => {
@@ -616,11 +617,11 @@ async function loadCorpusData(search = '', act = 'All') {
               <span class="chunk-badge">${escapeHtml(c.section_number)}</span>
               <span class="chunk-name">${escapeHtml(c.section_title)}</span>
             </div>
-            <div style="font-size:0.75rem; color:var(--text-dim);">${escapeHtml(c.act_name)}</div>
+            <div class="chunk-act">${escapeHtml(c.act_name)}</div>
           </div>
           <div class="chunk-body">
-            <div style="color:var(--gold-light); margin-bottom:6px;">📍 ${escapeHtml(c.act_name)} | Pages ${c.page_start}-${c.page_end} | ID: ${escapeHtml(c.chunk_id)}</div>
-${escapeHtml(c.raw_body || c.content)}
+            <div class="chunk-meta">${escapeHtml(c.act_name)} · Pages ${c.page_start}–${c.page_end} · ID ${escapeHtml(c.chunk_id)}</div>
+            ${escapeHtml(c.raw_body || c.content)}
           </div>
         </div>
       `;
@@ -630,7 +631,7 @@ ${escapeHtml(c.raw_body || c.content)}
     container.innerHTML = html;
     corpusLoaded = true;
   } catch (err) {
-    container.innerHTML = `<div class="guard-banner"><p>Error: ${escapeHtml(err.message)}</p></div>`;
+    container.innerHTML = `<div class="guard-banner danger"><div class="guard-title">Corpus unavailable</div><p>${escapeHtml(err.message)}</p></div>`;
   }
 }
 
@@ -666,9 +667,9 @@ function formatMarkdown(md) {
   // Bold
   html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
   // Headers
-  html = html.replace(/^### (.*$)/gim, '<h4 style="color:#fbbf24; margin-top:12px; margin-bottom:6px;">$1</h4>');
-  html = html.replace(/^## (.*$)/gim, '<h3 style="color:#fbbf24; margin-top:14px; margin-bottom:8px;">$1</h3>');
-  html = html.replace(/^# (.*$)/gim, '<h2 style="color:#fbbf24; margin-top:16px; margin-bottom:10px;">$1</h2>');
+  html = html.replace(/^### (.*$)/gim, '<h4>$1</h4>');
+  html = html.replace(/^## (.*$)/gim, '<h3>$1</h3>');
+  html = html.replace(/^# (.*$)/gim, '<h2>$1</h2>');
   // Bullet lists
   html = html.replace(/^\* (.*$)/gim, '• $1<br>');
   html = html.replace(/^- (.*$)/gim, '• $1<br>');
