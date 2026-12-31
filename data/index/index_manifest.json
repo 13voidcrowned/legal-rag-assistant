@@ -1,0 +1,19 @@
+{
+  "embedding_model": "all-MiniLM-L6-v2",
+  "dimension": 384,
+  "total_chunks": 628,
+  "documents": [
+    {
+      "file": "BNS.pdf",
+      "act_name": "Bharatiya Nyaya Sanhita, 2023",
+      "pages": 112,
+      "chunks": 424
+    },
+    {
+      "file": "IT_Act.pdf",
+      "act_name": "Information Technology Act, 2000",
+      "pages": 36,
+      "chunks": 204
+    }
+  ]
+}

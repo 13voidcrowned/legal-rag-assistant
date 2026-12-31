@@ -1,0 +1,414 @@
+{
+  "timestamp": "2026-09-05 14:03:07",
+  "experiment_1_rag_vs_bm25": {
+    "total_evaluated": 25,
+    "dense_rag": {
+      "hit_at_3": 92.0,
+      "citation_accuracy": 88.0,
+      "mean_retrieval_latency_ms": 20.46
+    },
+    "bm25_baseline": {
+      "hit_at_3": 88.0,
+      "mean_retrieval_latency_ms": 3.73
+    },
+    "improvement_hit_at_3": 4.0,
+    "details": [
+      {
+        "id": "GT_IT_01",
+        "query": "What is the penalty for cheating by personation using a computer resource?",
+        "expected_section": "Section 66D",
+        "dense_top1": "Section 66D",
+        "dense_hit3": true,
+        "bm25_top1": "Section 66D",
+        "bm25_hit3": true,
+        "cited_sections": [
+          "Section 66D"
+        ],
+        "citation_hit": true
+      },
+      {
+        "id": "GT_IT_02",
+        "query": "What are the liabilities and penalties for hacking and computer related offences?",
+        "expected_section": "Section 66",
+        "dense_top1": "Section 65",
+        "dense_hit3": true,
+        "bm25_top1": "Section 65",
+        "bm25_hit3": false,
+        "cited_sections": [
+          "Section 65",
+          "Section 66D",
+          "Section 6"
+        ],
+        "citation_hit": true
+      },
+      {
+        "id": "GT_IT_03",
+        "query": "What is the punishment for identity theft and fraudulent use of electronic signature?",
+        "expected_section": "Section 66C",
+        "dense_top1": "Section 66C",
+        "dense_hit3": true,
+        "bm25_top1": "Section 66C",
+        "bm25_hit3": true,
+        "cited_sections": [
+          "Section 66C",
+          "Section 74",
+          "Section 336"
+        ],
+        "citation_hit": true
+      },
+      {
+        "id": "GT_IT_04",
+        "query": "What compensation is awarded for failure to protect sensitive personal data by a body corporate?",
+        "expected_section": "Section 43A",
+        "dense_top1": "Section 7",
+        "dense_hit3": true,
+        "bm25_top1": "Section 7",
+        "bm25_hit3": true,
+        "cited_sections": [
+          "Section 7",
+          "Section 72"
+        ],
+        "citation_hit": false
+      },
+      {
+        "id": "GT_IT_05",
+        "query": "What constitutes tampering with computer source documents?",
+        "expected_section": "Section 65",
+        "dense_top1": "Section 65",
+        "dense_hit3": true,
+        "bm25_top1": "Section 65",
+        "bm25_hit3": true,
+        "cited_sections": [
+          "Section 65"
+        ],
+        "citation_hit": true
+      },
+      {
+        "id": "GT_IT_06",
+        "query": "What is the punishment for publishing or transmitting obscene material in electronic form?",
+        "expected_section": "Section 67",
+        "dense_top1": "Section 67A",
+        "dense_hit3": true,
+        "bm25_top1": "Section 67",
+        "bm25_hit3": true,
+        "cited_sections": [
+          "Section 67"
+        ],
+        "citation_hit": true
+      },
+      {
+        "id": "GT_IT_07",
+        "query": "What constitutes cyber terrorism and what is the maximum punishment?",
+        "expected_section": "Section 66F",
+        "dense_top1": "Section 66F",
+        "dense_hit3": true,
+        "bm25_top1": "Section 66F",
+        "bm25_hit3": true,
+        "cited_sections": [
+          "Section 66F"
+        ],
+        "citation_hit": true
+      },
+      {
+        "id": "GT_IT_08",
+        "query": "What is the penalty for breach of confidentiality and privacy?",
+        "expected_section": "Section 72",
+        "dense_top1": "Section 72",
+        "dense_hit3": true,
+        "bm25_top1": "Section 72",
+        "bm25_hit3": true,
+        "cited_sections": [
+          "Section 72",
+          "Section 72A"
+        ],
+        "citation_hit": true
+      },
+      {
+        "id": "GT_IT_09",
+        "query": "What is the penalty for dishonestly receiving stolen computer resource or communication device?",
+        "expected_section": "Section 66B",
+        "dense_top1": "Section 6",
+        "dense_hit3": true,
+        "bm25_top1": "Section 6",
+        "bm25_hit3": true,
+        "cited_sections": [
+          "Section 66B"
+        ],
+        "citation_hit": true
+      },
+      {
+        "id": "GT_IT_10",
+        "query": "What is the punishment for violation of bodily privacy by capturing private images?",
+        "expected_section": "Section 66E",
+        "dense_top1": "Section 66E",
+        "dense_hit3": true,
+        "bm25_top1": "Section 66E",
+        "bm25_hit3": true,
+        "cited_sections": [
+          "Section 66E"
+        ],
+        "citation_hit": true
+      },
+      {
+        "id": "GT_IT_11",
+        "query": "What is the punishment for publishing sexually explicit acts in electronic form?",
+        "expected_section": "Section 67A",
+        "dense_top1": "Section 67A",
+        "dense_hit3": true,
+        "bm25_top1": "Section 67A",
+        "bm25_hit3": true,
+        "cited_sections": [
+          "Section 67A"
+        ],
+        "citation_hit": true
+      },
+      {
+        "id": "GT_IT_12",
+        "query": "What is the penalty and compensation for damage to computer and unauthorized access?",
+        "expected_section": "Section 43",
+        "dense_top1": "Section 6",
+        "dense_hit3": false,
+        "bm25_top1": "Section 42",
+        "bm25_hit3": false,
+        "cited_sections": [
+          "Section 6",
+          "Section 64",
+          "Section 7"
+        ],
+        "citation_hit": false
+      },
+      {
+        "id": "GT_IT_13",
+        "query": "Who is held liable when an offence under the IT Act is committed by a company?",
+        "expected_section": "Section 85",
+        "dense_top1": "Section 7",
+        "dense_hit3": true,
+        "bm25_top1": "Section 85",
+        "bm25_hit3": true,
+        "cited_sections": [
+          "Section 85",
+          "Section 7",
+          "Section 84B"
+        ],
+        "citation_hit": true
+      },
+      {
+        "id": "GT_BNS_01",
+        "query": "What constitutes the offence of theft and what is the punishment?",
+        "expected_section": "Section 303",
+        "dense_top1": "Section 306",
+        "dense_hit3": false,
+        "bm25_top1": "Section 46",
+        "bm25_hit3": true,
+        "cited_sections": [
+          "Section 306",
+          "Section 307"
+        ],
+        "citation_hit": false
+      },
+      {
+        "id": "GT_BNS_02",
+        "query": "What is cheating and how is it penalized?",
+        "expected_section": "Section 318",
+        "dense_top1": "Section 318",
+        "dense_hit3": true,
+        "bm25_top1": "Section 314",
+        "bm25_hit3": true,
+        "cited_sections": [
+          "Section 318",
+          "Section 66D"
+        ],
+        "citation_hit": true
+      },
+      {
+        "id": "GT_BNS_03",
+        "query": "What constitutes organised crime under the penal law?",
+        "expected_section": "Section 111",
+        "dense_top1": "Section 111",
+        "dense_hit3": true,
+        "bm25_top1": "Section 111",
+        "bm25_hit3": true,
+        "cited_sections": [
+          "Section 111"
+        ],
+        "citation_hit": true
+      },
+      {
+        "id": "GT_BNS_04",
+        "query": "What is the definition and punishment for a terrorist act?",
+        "expected_section": "Section 113",
+        "dense_top1": "Section 113",
+        "dense_hit3": true,
+        "bm25_top1": "Section 113",
+        "bm25_hit3": true,
+        "cited_sections": [
+          "Section 113"
+        ],
+        "citation_hit": true
+      },
+      {
+        "id": "GT_BNS_05",
+        "query": "What is the punishment for voluntarily causing hurt?",
+        "expected_section": "Section 115",
+        "dense_top1": "Section 115",
+        "dense_hit3": true,
+        "bm25_top1": "Section 52",
+        "bm25_hit3": true,
+        "cited_sections": [
+          "Section 115"
+        ],
+        "citation_hit": true
+      },
+      {
+        "id": "GT_BNS_06",
+        "query": "What constitutes grievous hurt according to law?",
+        "expected_section": "Section 116",
+        "dense_top1": "Section 116",
+        "dense_hit3": true,
+        "bm25_top1": "Section 117",
+        "bm25_hit3": false,
+        "cited_sections": [
+          "Section 116",
+          "Section 117",
+          "Section 118"
+        ],
+        "citation_hit": true
+      },
+      {
+        "id": "GT_BNS_07",
+        "query": "What are the penalties for a husband or relative subjecting a woman to cruelty?",
+        "expected_section": "Section 85",
+        "dense_top1": "Section 85",
+        "dense_hit3": true,
+        "bm25_top1": "Section 85",
+        "bm25_hit3": true,
+        "cited_sections": [
+          "Section 85"
+        ],
+        "citation_hit": true
+      },
+      {
+        "id": "GT_BNS_08",
+        "query": "What is the punishment for counterfeiting coin, currency notes, or bank notes?",
+        "expected_section": "Section 178",
+        "dense_top1": "Section 178",
+        "dense_hit3": true,
+        "bm25_top1": "Section 178",
+        "bm25_hit3": true,
+        "cited_sections": [
+          "Section 178"
+        ],
+        "citation_hit": true
+      },
+      {
+        "id": "GT_BNS_09",
+        "query": "What constitutes criminal intimidation and what is its punishment?",
+        "expected_section": "Section 351",
+        "dense_top1": "Section 351",
+        "dense_hit3": true,
+        "bm25_top1": "Section 351",
+        "bm25_hit3": true,
+        "cited_sections": [
+          "Section 351"
+        ],
+        "citation_hit": true
+      },
+      {
+        "id": "GT_BNS_10",
+        "query": "What is the definition and penalty for defamation?",
+        "expected_section": "Section 356",
+        "dense_top1": "Section 356",
+        "dense_hit3": true,
+        "bm25_top1": "Section 356",
+        "bm25_hit3": true,
+        "cited_sections": [
+          "Section 356"
+        ],
+        "citation_hit": true
+      },
+      {
+        "id": "GT_BNS_11",
+        "query": "What is the punishment for extortion?",
+        "expected_section": "Section 308",
+        "dense_top1": "Section 308",
+        "dense_hit3": true,
+        "bm25_top1": "Section 309",
+        "bm25_hit3": true,
+        "cited_sections": [
+          "Section 308"
+        ],
+        "citation_hit": true
+      },
+      {
+        "id": "GT_BNS_12",
+        "query": "What is petty organised crime and its punishment?",
+        "expected_section": "Section 112",
+        "dense_top1": "Section 112",
+        "dense_hit3": true,
+        "bm25_top1": "Section 112",
+        "bm25_hit3": true,
+        "cited_sections": [
+          "Section 112"
+        ],
+        "citation_hit": true
+      }
+    ]
+  },
+  "experiment_2_embedding_ablation": {
+    "all-MiniLM-L6-v2": {
+      "model_type": "General Purpose (MiniLM)",
+      "dimension": 384,
+      "hit_at_1": 80.0,
+      "hit_at_3": 92.0,
+      "mean_latency_ms": 7.35
+    },
+    "nlpaueb/legal-bert-base-uncased": {
+      "model_type": "Domain-Tuned (Legal-BERT)",
+      "dimension": 768,
+      "hit_at_1": 32.0,
+      "hit_at_3": 44.0,
+      "mean_latency_ms": 32.07
+    }
+  },
+  "experiment_3_confidence_calibration": {
+    "0.45": {
+      "threshold": 0.45,
+      "TP": 25,
+      "FP": 1,
+      "TN": 4,
+      "FN": 0,
+      "FPR_percent": 20.0,
+      "FNR_percent": 0.0,
+      "precision": 96.15,
+      "recall": 100.0,
+      "f1_score": 98.04,
+      "overall_accuracy": 96.67
+    },
+    "0.55": {
+      "threshold": 0.55,
+      "TP": 25,
+      "FP": 0,
+      "TN": 5,
+      "FN": 0,
+      "FPR_percent": 0.0,
+      "FNR_percent": 0.0,
+      "precision": 100.0,
+      "recall": 100.0,
+      "f1_score": 100.0,
+      "overall_accuracy": 100.0
+    },
+    "0.65": {
+      "threshold": 0.65,
+      "TP": 20,
+      "FP": 0,
+      "TN": 5,
+      "FN": 5,
+      "FPR_percent": 0.0,
+      "FNR_percent": 20.0,
+      "precision": 100.0,
+      "recall": 80.0,
+      "f1_score": 88.89,
+      "overall_accuracy": 83.33
+    }
+  }
+}

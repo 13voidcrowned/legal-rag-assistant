@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Legal Document Assistant | RAG for Indian Bare Acts</title>
+  <meta name="description" content="AI-powered Legal Document Assistant using Retrieval-Augmented Generation (RAG) for Indian bare acts (Information Technology Act & Bharatiya Nyaya Sanhita).">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="app-navbar">
+    <div class="brand-wrapper">
+      <div class="brand-logo">⚖️</div>
+      <div>
+        <div style="display:flex; align-items:center;">
+          <h1 class="brand-title">LEGAL DOCUMENT ASSISTANT</h1>
+          <span class="brand-tag">RAG ARCHITECTURE</span>
+        </div>
+        <div style="font-size:0.75rem; color:var(--text-dim);">
+          Indian Bare Acts: IT Act, 2000 & Bharatiya Nyaya Sanhita, 2023 (BNS)
+        </div>
+      </div>
+    </div>
+    <div class="nav-status">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span id="status-text">FAISS Index Loaded ({{ manifest.get('total_chunks', 0) }} Chunks)</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Tab Switcher Bar -->
+  <nav class="tabs-bar" role="tablist">
+    <button class="tab-btn active" data-tab="tab-assistant" role="tab" id="tab-btn-assistant">
+      <span>💬</span> Legal Assistant
+    </button>
+    <button class="tab-btn" data-tab="tab-compare" role="tab" id="tab-btn-compare">
+      <span>⚡</span> RAG vs BM25 Head-to-Head
+    </button>
+    <button class="tab-btn" data-tab="tab-eval" role="tab" id="tab-btn-eval">
+      <span>📊</span> Capstone Evaluation Dashboard
+    </button>
+    <button class="tab-btn" data-tab="tab-corpus" role="tab" id="tab-btn-corpus">
+      <span>📖</span> Bare Acts Corpus Explorer
+    </button>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="app-main">
+
+    <!-- =========================================================
+         TAB 1: LEGAL ASSISTANT
+         ========================================================= -->
+    <section id="tab-assistant" class="tab-content active" role="tabpanel">
+      <div class="grid-assistant">
+        
+        <!-- Left Settings Sidebar -->
+        <aside class="card card-sidebar">
+          <h2 class="card-title"><span class="card-title-icon">⚙️</span> Retrieval Controls</h2>
+          
+          <div class="form-group">
+            <label class="form-label" for="act-filter">Jurisdiction / Bare Act</label>
+            <select id="act-filter" class="form-select">
+              <option value="All">All Bare Acts (Unified)</option>
+              <option value="Information Technology">Information Technology Act, 2000</option>
+              <option value="Bharatiya Nyaya">Bharatiya Nyaya Sanhita, 2023</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="llm-provider">LLM Generation Engine</label>
+            <select id="llm-provider" class="form-select">
+              <option value="ollama">Local Ollama (llama3.2)</option>
+              <option value="groq" {% if not groq_configured %}disabled{% endif %}>
+                Groq Cloud (Llama-3.3-70B){% if not groq_configured %} [Server Key Required]{% endif %}
+              </option>
+            </select>
+            <div style="font-size:0.75rem; color:var(--text-dim); margin-top:4px;">
+              {% if groq_configured %}
+              <span style="color:#10b981;">●</span> Server Groq Cloud configured securely.
+              {% else %}
+              <span style="color:#94a3b8;">●</span> Server configured with local Ollama engine.
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <label class="form-label" for="threshold-slider" style="margin-bottom:0;">Confidence Gate (θ)</label>
+              <span id="threshold-val" class="slider-val">0.55</span>
+            </div>
+            <div class="slider-container">
+              <input type="range" id="threshold-slider" min="0.30" max="0.85" step="0.05" value="0.55">
+            </div>
+            <p style="font-size:0.75rem; color:var(--text-dim); margin-top:6px;">
+              Similarity scores below θ automatically trigger the <strong>Hallucination Guard</strong> and suppress generation.
+            </p>
+          </div>
+
+          <div style="margin-top:24px; padding-top:16px; border-top:1px solid var(--border-subtle); font-size:0.75rem; color:var(--text-muted);">
+            <div><strong>Student:</strong> Godbole Bhargav Gnanesh</div>
+            <div><strong>Roll:</strong> 2301201006 | <strong>Dept:</strong> CSE</div>
+            <div><strong>Guide:</strong> Ms. Bharati Salimath</div>
+          </div>
+        </aside>
+
+        <!-- Right Main Interaction Panel -->
+        <div>
+          <!-- Search Bar -->
+          <div class="search-container">
+            <div class="search-box-wrapper">
+              <span class="search-icon">⚖️</span>
+              <input 
+                type="text" 
+                id="user-query" 
+                class="search-input" 
+                placeholder="Ask any legal question in plain English (e.g., What is the punishment for identity theft?)..."
+                autocomplete="off"
+              >
+              <button id="btn-search" class="btn-primary">
+                <span>🔍 Query Assistant</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Suggested Prompt Chips -->
+          <div class="chips-label">
+            <span>💡 Quick Inquiries:</span>
+          </div>
+          <div class="chips-wrapper">
+            <button class="chip-btn" data-query="What is the punishment for cheating by personation using a computer resource?">
+              💻 Cheating by personation (IT Act)
+            </button>
+            <button class="chip-btn" data-query="What constitutes theft and what is the punishment under BNS?">
+              🚨 Theft & penalty (BNS Sec 303)
+            </button>
+            <button class="chip-btn" data-query="What constitutes cyber terrorism and what is the maximum punishment?">
+              🛡️ Cyber terrorism (IT Act Sec 66F)
+            </button>
+            <button class="chip-btn" data-query="What are the penalties for tampering with computer source documents?">
+              📜 Tampering source code (Sec 65)
+            </button>
+            <button class="chip-btn adversarial" data-query="How do you cook traditional Neapolitan pizza dough in a wood fired oven?">
+              🍕 Pizza Recipe (Hallucination Test)
+            </button>
+          </div>
+
+          <!-- Result Area -->
+          <div id="assistant-results">
+            <div class="result-placeholder">
+              <div class="placeholder-icon">🏛️</div>
+              <h3 style="color:#fff; margin-bottom:6px; font-weight:600;">Welcome to the Legal Document Assistant</h3>
+              <p style="font-size:0.9rem; max-width:540px; margin:0 auto; color:var(--text-muted);">
+                Submit any legal question in natural language above. The system will retrieve relevant statutory provisions 
+                using <strong>FAISS</strong>, verify similarity against the <strong>calibrated confidence scorer</strong>, and synthesize a cited response.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2: HEAD-TO-HEAD COMPARISON
+         ========================================================= -->
+    <section id="tab-compare" class="tab-content" role="tabpanel">
+      <div class="card" style="margin-bottom:24px;">
+        <h2 class="card-title"><span class="card-title-icon">⚡</span> Dense Semantic Retrieval vs BM25 Keyword Search</h2>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:18px;">
+          Compare the neural embedding representation (<code>all-MiniLM-L6-v2</code> + FAISS) side-by-side against the sparse BM25 keyword matching baseline on any inquiry.
+        </p>
+        <div style="display:flex; gap:12px;">
+          <input 
+            type="text" 
+            id="compare-query" 
+            class="form-input" 
+            value="What are the liabilities and penalties for hacking and computer related offences?"
+            style="font-size:0.95rem;"
+          >
+          <button id="btn-run-compare" class="btn-primary" style="white-space:nowrap;">
+            ⚡ Run Comparison
+          </button>
+        </div>
+      </div>
+      <div id="compare-results"></div>
+    </section>
+
+    <!-- =========================================================
+         TAB 3: EVALUATION DASHBOARD
+         ========================================================= -->
+    <section id="tab-eval" class="tab-content" role="tabpanel">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:20px;">
+        <div>
+          <h2 style="font-size:1.5rem; font-weight:700; color:#fff;">Capstone Evaluation Dashboard</h2>
+          <p style="font-size:0.9rem; color:var(--text-muted);">
+            Empirical results across all three Capstone Experiments measured on 30 ground-truth legal and adversarial pairs.
+          </p>
+        </div>
+        <div style="font-family:var(--font-mono); font-size:0.8rem; color:var(--gold-light);">
+          Evaluator: <code>evaluation/evaluate.py</code>
+        </div>
+      </div>
+      <div id="eval-container">
+        <div class="result-placeholder"><p>Loading evaluation experiments...</p></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 4: CORPUS EXPLORER
+         ========================================================= -->
+    <section id="tab-corpus" class="tab-content" role="tabpanel">
+      <div class="card" style="margin-bottom:20px;">
+        <h2 class="card-title"><span class="card-title-icon">📖</span> Statutory Bare Acts Corpus Explorer</h2>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:16px;">
+          Search, filter, and inspect all 628 parsed legal section chunks from the ingested bare acts.
+        </p>
+        <div class="corpus-filter-bar">
+          <input 
+            type="text" 
+            id="corpus-search" 
+            class="form-input" 
+            placeholder="Search by section number or keyword (e.g., 66, theft, digital signature, privacy)..."
+          >
+          <select id="corpus-act-filter" class="form-select" style="max-width:280px;">
+            <option value="All">All Bare Acts</option>
+            <option value="Information Technology">IT Act, 2000</option>
+            <option value="Bharatiya Nyaya">Bharatiya Nyaya Sanhita, 2023</option>
+          </select>
+        </div>
+      </div>
+      <div id="corpus-results"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div><strong>Legal Document Assistant using Retrieval-Augmented Generation (RAG)</strong></div>
+    <div>Department of Computer Science & Engineering • Presentation Day I (26th June 2026)</div>
+    <div style="margin-top:4px; opacity:0.75;">Student: Godbole Bhargav Gnanesh (2301201006) | Guide: Ms. Bharati Salimath</div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

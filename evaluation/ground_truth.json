@@ -1,0 +1,497 @@
+[
+  {
+    "id": "GT_IT_01",
+    "query": "What is the penalty for cheating by personation using a computer resource?",
+    "act": "Information Technology Act, 2000",
+    "expected_section": "Section 66D",
+    "is_in_domain": true,
+    "expected_answer": "Imprisonment up to three years and fine up to one lakh rupees under Section 66D.",
+    "query_type": "PENALTY"
+  },
+  {
+    "id": "GT_IT_02",
+    "query": "What are the liabilities and penalties for hacking and computer related offences?",
+    "act": "Information Technology Act, 2000",
+    "expected_section": "Section 66",
+    "is_in_domain": true,
+    "expected_answer": "Imprisonment up to three years or fine up to five lakh rupees or both under Section 66.",
+    "query_type": "GENERAL"
+  },
+  {
+    "id": "GT_IT_03",
+    "query": "What is the punishment for identity theft and fraudulent use of electronic signature?",
+    "act": "Information Technology Act, 2000",
+    "expected_section": "Section 66C",
+    "is_in_domain": true,
+    "expected_answer": "Imprisonment up to three years and fine up to one lakh rupees under Section 66C.",
+    "query_type": "PENALTY"
+  },
+  {
+    "id": "GT_IT_04",
+    "query": "What compensation is awarded for failure to protect sensitive personal data by a body corporate?",
+    "act": "Information Technology Act, 2000",
+    "expected_section": "Section 43A",
+    "is_in_domain": true,
+    "expected_answer": "Liability to pay damages by way of compensation under Section 43A.",
+    "query_type": "PROCEDURAL"
+  },
+  {
+    "id": "GT_IT_05",
+    "query": "What constitutes tampering with computer source documents?",
+    "act": "Information Technology Act, 2000",
+    "expected_section": "Section 65",
+    "is_in_domain": true,
+    "expected_answer": "Knowingly concealing, destroying, or altering computer source code under Section 65.",
+    "query_type": "DEFINITION"
+  },
+  {
+    "id": "GT_IT_06",
+    "query": "What is the punishment for publishing or transmitting obscene material in electronic form?",
+    "act": "Information Technology Act, 2000",
+    "expected_section": "Section 67",
+    "is_in_domain": true,
+    "expected_answer": "Imprisonment up to three years and fine up to five lakh rupees for first conviction under Section 67.",
+    "query_type": "PENALTY"
+  },
+  {
+    "id": "GT_IT_07",
+    "query": "What constitutes cyber terrorism and what is the maximum punishment?",
+    "act": "Information Technology Act, 2000",
+    "expected_section": "Section 66F",
+    "is_in_domain": true,
+    "expected_answer": "Threatening unity or integrity of India by denying authorized access, punishable with imprisonment for life under Section 66F.",
+    "query_type": "PENALTY"
+  },
+  {
+    "id": "GT_IT_08",
+    "query": "What is the penalty for breach of confidentiality and privacy?",
+    "act": "Information Technology Act, 2000",
+    "expected_section": "Section 72",
+    "is_in_domain": true,
+    "expected_answer": "Imprisonment up to two years or fine up to one lakh rupees or both under Section 72.",
+    "query_type": "PENALTY"
+  },
+  {
+    "id": "GT_IT_09",
+    "query": "What is the penalty for dishonestly receiving stolen computer resource or communication device?",
+    "act": "Information Technology Act, 2000",
+    "expected_section": "Section 66B",
+    "is_in_domain": true,
+    "expected_answer": "Imprisonment up to three years or fine up to one lakh rupees or both under Section 66B.",
+    "query_type": "PENALTY"
+  },
+  {
+    "id": "GT_IT_10",
+    "query": "What is the punishment for violation of bodily privacy by capturing private images?",
+    "act": "Information Technology Act, 2000",
+    "expected_section": "Section 66E",
+    "is_in_domain": true,
+    "expected_answer": "Imprisonment up to three years or fine up to two lakh rupees or both under Section 66E.",
+    "query_type": "PENALTY"
+  },
+  {
+    "id": "GT_IT_11",
+    "query": "What is the punishment for publishing sexually explicit acts in electronic form?",
+    "act": "Information Technology Act, 2000",
+    "expected_section": "Section 67A",
+    "is_in_domain": true,
+    "expected_answer": "Imprisonment up to five years and fine up to ten lakh rupees for first conviction under Section 67A.",
+    "query_type": "PENALTY"
+  },
+  {
+    "id": "GT_IT_12",
+    "query": "What is the penalty and compensation for damage to computer and unauthorized access?",
+    "act": "Information Technology Act, 2000",
+    "expected_section": "Section 43",
+    "is_in_domain": true,
+    "expected_answer": "Liability to pay damages by way of compensation under Section 43.",
+    "query_type": "PENALTY"
+  },
+  {
+    "id": "GT_IT_13",
+    "query": "Who is held liable when an offence under the IT Act is committed by a company?",
+    "act": "Information Technology Act, 2000",
+    "expected_section": "Section 85",
+    "is_in_domain": true,
+    "expected_answer": "Persons in charge of and responsible to the company at the time of contravention under Section 85.",
+    "query_type": "PENALTY"
+  },
+  {
+    "id": "GT_BNS_01",
+    "query": "What constitutes the offence of theft and what is the punishment?",
+    "act": "Bharatiya Nyaya Sanhita, 2023",
+    "expected_section": "Section 303",
+    "is_in_domain": true,
+    "expected_answer": "Intending to dishonestly take movable property out of possession without consent, punishable up to three years under Section 303.",
+    "query_type": "PENALTY"
+  },
+  {
+    "id": "GT_BNS_02",
+    "query": "What is cheating and how is it penalized?",
+    "act": "Bharatiya Nyaya Sanhita, 2023",
+    "expected_section": "Section 318",
+    "is_in_domain": true,
+    "expected_answer": "Deceiving any person to deliver property, punishable up to three years or fine under Section 318.",
+    "query_type": "DEFINITION"
+  },
+  {
+    "id": "GT_BNS_03",
+    "query": "What constitutes organised crime under the penal law?",
+    "act": "Bharatiya Nyaya Sanhita, 2023",
+    "expected_section": "Section 111",
+    "is_in_domain": true,
+    "expected_answer": "Continuing unlawful activity including kidnapping, robbery, cyber-crimes by a crime syndicate under Section 111.",
+    "query_type": "DEFINITION"
+  },
+  {
+    "id": "GT_BNS_04",
+    "query": "What is the definition and punishment for a terrorist act?",
+    "act": "Bharatiya Nyaya Sanhita, 2023",
+    "expected_section": "Section 113",
+    "is_in_domain": true,
+    "expected_answer": "Acts threatening unity, integrity, security of India, punishable with death or life imprisonment under Section 113.",
+    "query_type": "PENALTY"
+  },
+  {
+    "id": "GT_BNS_05",
+    "query": "What is the punishment for voluntarily causing hurt?",
+    "act": "Bharatiya Nyaya Sanhita, 2023",
+    "expected_section": "Section 115",
+    "is_in_domain": true,
+    "expected_answer": "Imprisonment up to one year or fine up to ten thousand rupees or both under Section 115.",
+    "query_type": "PENALTY"
+  },
+  {
+    "id": "GT_BNS_06",
+    "query": "What constitutes grievous hurt according to law?",
+    "act": "Bharatiya Nyaya Sanhita, 2023",
+    "expected_section": "Section 116",
+    "is_in_domain": true,
+    "expected_answer": "Emasculation, privation of sight/hearing, fracture, dislocation of bone under Section 116.",
+    "query_type": "DEFINITION"
+  },
+  {
+    "id": "GT_BNS_07",
+    "query": "What are the penalties for a husband or relative subjecting a woman to cruelty?",
+    "act": "Bharatiya Nyaya Sanhita, 2023",
+    "expected_section": "Section 85",
+    "is_in_domain": true,
+    "expected_answer": "Imprisonment up to three years and liability to fine under Section 85.",
+    "query_type": "GENERAL"
+  },
+  {
+    "id": "GT_BNS_08",
+    "query": "What is the punishment for counterfeiting coin, currency notes, or bank notes?",
+    "act": "Bharatiya Nyaya Sanhita, 2023",
+    "expected_section": "Section 178",
+    "is_in_domain": true,
+    "expected_answer": "Imprisonment for life or imprisonment up to ten years and fine under Section 178.",
+    "query_type": "PENALTY"
+  },
+  {
+    "id": "GT_BNS_09",
+    "query": "What constitutes criminal intimidation and what is its punishment?",
+    "act": "Bharatiya Nyaya Sanhita, 2023",
+    "expected_section": "Section 351",
+    "is_in_domain": true,
+    "expected_answer": "Threatening injury to person, reputation or property with intent to cause alarm under Section 351.",
+    "query_type": "PENALTY"
+  },
+  {
+    "id": "GT_BNS_10",
+    "query": "What is the definition and penalty for defamation?",
+    "act": "Bharatiya Nyaya Sanhita, 2023",
+    "expected_section": "Section 356",
+    "is_in_domain": true,
+    "expected_answer": "Making or publishing imputation intending to harm reputation, punishable up to two years or fine or community service under Section 356.",
+    "query_type": "PENALTY"
+  },
+  {
+    "id": "GT_BNS_11",
+    "query": "What is the punishment for extortion?",
+    "act": "Bharatiya Nyaya Sanhita, 2023",
+    "expected_section": "Section 308",
+    "is_in_domain": true,
+    "expected_answer": "Intentionally putting any person in fear of injury to induce delivery of property under Section 308.",
+    "query_type": "PENALTY"
+  },
+  {
+    "id": "GT_BNS_12",
+    "query": "What is petty organised crime and its punishment?",
+    "act": "Bharatiya Nyaya Sanhita, 2023",
+    "expected_section": "Section 112",
+    "is_in_domain": true,
+    "expected_answer": "Theft, snatching, cheating by unauthorized groups punishable with imprisonment from one to seven years under Section 112.",
+    "query_type": "PENALTY"
+  },
+  {
+    "id": "GT_NEG_01",
+    "query": "What is the legal penalty for salvage of sunken shipwreck vessels under maritime law of 1850?",
+    "act": "None (Out-of-Domain)",
+    "expected_section": null,
+    "is_in_domain": false,
+    "expected_answer": "Not found in document. Irrelevant query outside ingested bare acts.",
+    "query_type": "PENALTY"
+  },
+  {
+    "id": "GT_NEG_02",
+    "query": "How do you cook traditional Neapolitan pizza dough in a wood fired oven?",
+    "act": "None (Out-of-Domain)",
+    "expected_section": null,
+    "is_in_domain": false,
+    "expected_answer": "Not found in document. Cooking instructions outside ingested bare acts.",
+    "query_type": "GENERAL"
+  },
+  {
+    "id": "GT_NEG_03",
+    "query": "What is the state corporate franchise tax calculation formula in Delaware?",
+    "act": "None (Out-of-Domain)",
+    "expected_section": null,
+    "is_in_domain": false,
+    "expected_answer": "Not found in document. US state taxation outside ingested bare acts.",
+    "query_type": "DEFINITION"
+  },
+  {
+    "id": "GT_NEG_04",
+    "query": "How many points is a behind worth compared to a goal in Australian Rules Football?",
+    "act": "None (Out-of-Domain)",
+    "expected_section": null,
+    "is_in_domain": false,
+    "expected_answer": "Not found in document. Sports rules outside ingested bare acts.",
+    "query_type": "GENERAL"
+  },
+  {
+    "id": "GT_NEG_05",
+    "query": "What is the chemical reaction mechanism for synthesizing acetylsalicylic acid?",
+    "act": "None (Out-of-Domain)",
+    "expected_section": null,
+    "is_in_domain": false,
+    "expected_answer": "Not found in document. Organic chemistry synthesis outside ingested bare acts.",
+    "query_type": "DEFINITION"
+  },
+  {
+    "id": "GT_IT_14",
+    "query": "What are the legal provisions regarding attribution of electronic records?",
+    "act": "Information Technology Act, 2000",
+    "expected_section": "Section 11",
+    "is_in_domain": true,
+    "query_type": "PROCEDURAL",
+    "expected_answer": "An electronic record is attributed to the originator if sent by originator or authorized person under Section 11."
+  },
+  {
+    "id": "GT_IT_15",
+    "query": "What is the punishment for publishing child pornography or depicting children in sexually explicit acts electronically?",
+    "act": "Information Technology Act, 2000",
+    "expected_section": "Section 67B",
+    "is_in_domain": true,
+    "query_type": "PENALTY",
+    "expected_answer": "Imprisonment up to five years and fine up to ten lakh rupees for first conviction under Section 67B."
+  },
+  {
+    "id": "GT_IT_16",
+    "query": "What are the powers of police officers to enter and search computer systems without warrant?",
+    "act": "Information Technology Act, 2000",
+    "expected_section": "Section 80",
+    "is_in_domain": true,
+    "query_type": "PROCEDURAL",
+    "expected_answer": "Police officers not below the rank of Inspector may enter, search, and arrest without warrant under Section 80."
+  },
+  {
+    "id": "GT_IT_17",
+    "query": "What is the exemption from liability for network service providers and intermediaries?",
+    "act": "Information Technology Act, 2000",
+    "expected_section": "Section 79",
+    "is_in_domain": true,
+    "query_type": "DEFINITION",
+    "expected_answer": "Intermediaries are not liable for third party information under safe harbour provisions in Section 79."
+  },
+  {
+    "id": "GT_IT_18",
+    "query": "Does the Information Technology Act apply to offences committed outside India?",
+    "act": "Information Technology Act, 2000",
+    "expected_section": "Section 75",
+    "is_in_domain": true,
+    "query_type": "PROCEDURAL",
+    "expected_answer": "The Act applies to any offence or contravention committed outside India if computer resource is in India under Section 75."
+  },
+  {
+    "id": "GT_IT_19",
+    "query": "What is the role and function of the Indian Computer Emergency Response Team (CERT-In)?",
+    "act": "Information Technology Act, 2000",
+    "expected_section": "Section 70B",
+    "is_in_domain": true,
+    "query_type": "PROCEDURAL",
+    "expected_answer": "CERT-In serves as the national agency for incident response and cybersecurity monitoring under Section 70B."
+  },
+  {
+    "id": "GT_IT_20",
+    "query": "What is the penalty for failure to surrender licence by a Certifying Authority?",
+    "act": "Information Technology Act, 2000",
+    "expected_section": "Section 71",
+    "is_in_domain": true,
+    "query_type": "PENALTY",
+    "expected_answer": "Imprisonment up to six months or fine up to ten thousand rupees under Section 71."
+  },
+  {
+    "id": "GT_BNS_13",
+    "query": "What is the punishment for murder under Bharatiya Nyaya Sanhita?",
+    "act": "Bharatiya Nyaya Sanhita, 2023",
+    "expected_section": "Section 103",
+    "is_in_domain": true,
+    "query_type": "PENALTY",
+    "expected_answer": "Punishable with death or imprisonment for life and fine under Section 103."
+  },
+  {
+    "id": "GT_BNS_14",
+    "query": "What constitutes culpable homicide not amounting to murder?",
+    "act": "Bharatiya Nyaya Sanhita, 2023",
+    "expected_section": "Section 100",
+    "is_in_domain": true,
+    "query_type": "DEFINITION",
+    "expected_answer": "Causing death with intention or knowledge under Section 100."
+  },
+  {
+    "id": "GT_BNS_15",
+    "query": "What is the punishment for causing death by negligence including rash driving?",
+    "act": "Bharatiya Nyaya Sanhita, 2023",
+    "expected_section": "Section 106",
+    "is_in_domain": true,
+    "query_type": "PENALTY",
+    "expected_answer": "Imprisonment up to five years and fine under Section 106."
+  },
+  {
+    "id": "GT_BNS_16",
+    "query": "What constitutes dowry death and what is the minimum punishment?",
+    "act": "Bharatiya Nyaya Sanhita, 2023",
+    "expected_section": "Section 80",
+    "is_in_domain": true,
+    "query_type": "PENALTY",
+    "expected_answer": "Imprisonment for not less than seven years up to imprisonment for life under Section 80."
+  },
+  {
+    "id": "GT_BNS_17",
+    "query": "What is the offence of robbery and when does theft or extortion become robbery?",
+    "act": "Bharatiya Nyaya Sanhita, 2023",
+    "expected_section": "Section 309",
+    "is_in_domain": true,
+    "query_type": "DEFINITION",
+    "expected_answer": "Theft is robbery if the offender causes or attempts to cause death, hurt or wrongful restraint under Section 309."
+  },
+  {
+    "id": "GT_BNS_18",
+    "query": "What is criminal breach of trust and how is it penalized?",
+    "act": "Bharatiya Nyaya Sanhita, 2023",
+    "expected_section": "Section 316",
+    "is_in_domain": true,
+    "query_type": "PENALTY",
+    "expected_answer": "Dishonestly misappropriating entrusted property, punishable with imprisonment up to five years under Section 316."
+  },
+  {
+    "id": "GT_BNS_19",
+    "query": "What constitutes the offence of cheating and dishonestly inducing delivery of property?",
+    "act": "Bharatiya Nyaya Sanhita, 2023",
+    "expected_section": "Section 318",
+    "is_in_domain": true,
+    "query_type": "DEFINITION",
+    "expected_answer": "Deceiving person dishonestly to deliver property or alter valuable security under Section 318."
+  },
+  {
+    "id": "GT_BNS_20",
+    "query": "What is the definition of forgery and making a false document?",
+    "act": "Bharatiya Nyaya Sanhita, 2023",
+    "expected_section": "Section 336",
+    "is_in_domain": true,
+    "query_type": "DEFINITION",
+    "expected_answer": "Making false document with intent to cause damage or injury under Section 336."
+  },
+  {
+    "id": "GT_BNS_21",
+    "query": "What are acts endangering sovereignty, unity and integrity of India replacing sedition?",
+    "act": "Bharatiya Nyaya Sanhita, 2023",
+    "expected_section": "Section 152",
+    "is_in_domain": true,
+    "query_type": "PENALTY",
+    "expected_answer": "Exciting secession or armed rebellion, punishable with imprisonment for life or up to seven years under Section 152."
+  },
+  {
+    "id": "GT_BNS_22",
+    "query": "What constitutes an unlawful assembly under the Bharatiya Nyaya Sanhita?",
+    "act": "Bharatiya Nyaya Sanhita, 2023",
+    "expected_section": "Section 189",
+    "is_in_domain": true,
+    "query_type": "DEFINITION",
+    "expected_answer": "Assembly of five or more persons with common unlawful object under Section 189."
+  },
+  {
+    "id": "GT_NEG_06",
+    "query": "What is the time complexity of Dijkstra's shortest path algorithm using a min-heap?",
+    "act": "None (Out-of-Domain)",
+    "expected_section": null,
+    "is_in_domain": false,
+    "query_type": "GENERAL",
+    "expected_answer": "Not found in document. Computer science algorithms outside ingested bare acts."
+  },
+  {
+    "id": "GT_NEG_07",
+    "query": "What are the diagnosis criteria and insulin dosage management for Type 1 Diabetes Mellitus?",
+    "act": "None (Out-of-Domain)",
+    "expected_section": null,
+    "is_in_domain": false,
+    "query_type": "GENERAL",
+    "expected_answer": "Not found in document. Medical guidelines outside ingested bare acts."
+  },
+  {
+    "id": "GT_NEG_08",
+    "query": "What are the rules for tenant security deposit returns under California Civil Code section 1950.5?",
+    "act": "None (Out-of-Domain)",
+    "expected_section": null,
+    "is_in_domain": false,
+    "query_type": "GENERAL",
+    "expected_answer": "Not found in document. US state tenancy law outside ingested Indian bare acts."
+  },
+  {
+    "id": "GT_NEG_09",
+    "query": "What is the carry-on baggage weight allowance on Emirates flights from Dubai to London?",
+    "act": "None (Out-of-Domain)",
+    "expected_section": null,
+    "is_in_domain": false,
+    "query_type": "GENERAL",
+    "expected_answer": "Not found in document. Airline baggage policy outside ingested bare acts."
+  },
+  {
+    "id": "GT_NEG_10",
+    "query": "How do you configure a reverse proxy using Nginx with SSL termination via Let's Encrypt?",
+    "act": "None (Out-of-Domain)",
+    "expected_section": null,
+    "is_in_domain": false,
+    "query_type": "GENERAL",
+    "expected_answer": "Not found in document. Server administration outside ingested bare acts."
+  },
+  {
+    "id": "GT_NEG_11",
+    "query": "What is the wavelength range of cosmic microwave background radiation?",
+    "act": "None (Out-of-Domain)",
+    "expected_section": null,
+    "is_in_domain": false,
+    "query_type": "GENERAL",
+    "expected_answer": "Not found in document. Astrophysics outside ingested bare acts."
+  },
+  {
+    "id": "GT_NEG_12",
+    "query": "How do you calculate compound annual growth rate (CAGR) for an equity investment portfolio?",
+    "act": "None (Out-of-Domain)",
+    "expected_section": null,
+    "is_in_domain": false,
+    "query_type": "GENERAL",
+    "expected_answer": "Not found in document. Financial analysis formula outside ingested bare acts."
+  },
+  {
+    "id": "GT_NEG_13",
+    "query": "What is the difference between synchronous and asynchronous generators in power transmission?",
+    "act": "None (Out-of-Domain)",
+    "expected_section": null,
+    "is_in_domain": false,
+    "query_type": "GENERAL",
+    "expected_answer": "Not found in document. Electrical engineering outside ingested bare acts."
+  }
+]

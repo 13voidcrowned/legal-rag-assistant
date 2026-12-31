@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments / bundled interpreters
+project-venv/
+venv/
+.venv/
+env/
+python11/
+
+# Secrets & local configuration
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Generated / processed data
+data/processed/
+*.log
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
