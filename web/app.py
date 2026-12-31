@@ -409,7 +409,7 @@ def api_compare():
 
 @app.route("/api/evaluation", methods=["GET"])
 def api_evaluation():
-    """Returns capstone benchmark results across Experiments 1, 2, and 3."""
+    """Returns benchmark evaluation results across Experiments 1, 2, and 3."""
     if os.path.exists(EVAL_FILE):
         with open(EVAL_FILE, "r", encoding="utf-8") as f:
             return jsonify(json.load(f))

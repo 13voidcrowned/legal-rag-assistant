@@ -1,4 +1,4 @@
-# Capstone Evaluation Results: Legal Document Assistant (RAG)
+# Evaluation Results: Legal Document Assistant (RAG)
 
 ## Experiment 1: RAG Dense vs BM25 Baseline
 

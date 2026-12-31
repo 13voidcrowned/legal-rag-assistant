@@ -1,5 +1,5 @@
 """
-evaluate.py - Automated Capstone Evaluation Suite.
+evaluate.py - Automated Evaluation Suite.
 Implements:
 - Experiment 1: RAG (Dense) vs BM25 Baseline (Hit@3, Citation Accuracy)
 - Experiment 2: Embedding Model Ablation (all-MiniLM-L6-v2 vs Legal-BERT on Hit@3)
@@ -282,7 +282,7 @@ def run_experiment_3(ground_truth: List[Dict[str, Any]], retriever: DenseRetriev
 
 def generate_markdown_summary(exp1: Dict[str, Any], exp2: Dict[str, Any], exp3: Dict[str, Any]) -> str:
     """Formats all evaluation results into a clean markdown table."""
-    md = "# Capstone Evaluation Results: Legal Document Assistant (RAG)\n\n"
+    md = "# Evaluation Results: Legal Document Assistant (RAG)\n\n"
     
     # Table 1: RAG vs BM25
     md += "## Experiment 1: RAG Dense vs BM25 Baseline\n\n"

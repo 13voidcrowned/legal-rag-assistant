@@ -413,7 +413,7 @@ function initCompareView() {
 }
 
 /* -------------------------------------------------------------
- * 6. Capstone Evaluation Dashboard Loader
+ * 6. Evaluation Dashboard Loader
  * ------------------------------------------------------------- */
 let evalLoaded = false;
 async function loadEvaluationData() {

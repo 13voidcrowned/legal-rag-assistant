@@ -41,7 +41,7 @@
       <span>⚡</span> RAG vs BM25 Head-to-Head
     </button>
     <button class="tab-btn" data-tab="tab-eval" role="tab" id="tab-btn-eval">
-      <span>📊</span> Capstone Evaluation Dashboard
+      <span>📊</span> Evaluation Dashboard
     </button>
     <button class="tab-btn" data-tab="tab-corpus" role="tab" id="tab-btn-corpus">
       <span>📖</span> Bare Acts Corpus Explorer
@@ -98,12 +98,6 @@
             <p style="font-size:0.75rem; color:var(--text-dim); margin-top:6px;">
               Similarity scores below θ automatically trigger the <strong>Hallucination Guard</strong> and suppress generation.
             </p>
-          </div>
-
-          <div style="margin-top:24px; padding-top:16px; border-top:1px solid var(--border-subtle); font-size:0.75rem; color:var(--text-muted);">
-            <div><strong>Student:</strong> Godbole Bhargav Gnanesh</div>
-            <div><strong>Roll:</strong> 2301201006 | <strong>Dept:</strong> CSE</div>
-            <div><strong>Guide:</strong> Ms. Bharati Salimath</div>
           </div>
         </aside>
 
@@ -195,9 +189,9 @@
     <section id="tab-eval" class="tab-content" role="tabpanel">
       <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:20px;">
         <div>
-          <h2 style="font-size:1.5rem; font-weight:700; color:#fff;">Capstone Evaluation Dashboard</h2>
+          <h2 style="font-size:1.5rem; font-weight:700; color:#fff;">Evaluation Dashboard</h2>
           <p style="font-size:0.9rem; color:var(--text-muted);">
-            Empirical results across all three Capstone Experiments measured on 30 ground-truth legal and adversarial pairs.
+            Empirical evaluation results measured on 30 ground-truth legal and adversarial pairs.
           </p>
         </div>
         <div style="font-family:var(--font-mono); font-size:0.8rem; color:var(--gold-light);">
@@ -240,8 +234,7 @@
   <!-- Footer -->
   <footer class="app-footer">
     <div><strong>Legal Document Assistant using Retrieval-Augmented Generation (RAG)</strong></div>
-    <div>Department of Computer Science & Engineering • Presentation Day I (26th June 2026)</div>
-    <div style="margin-top:4px; opacity:0.75;">Student: Godbole Bhargav Gnanesh (2301201006) | Guide: Ms. Bharati Salimath</div>
+    <div>Built with Flask, FAISS, sentence-transformers, BM25, and local or cloud LLMs.</div>
   </footer>
 
   <script src="{{ url_for('static', filename='js/main.js') }}"></script>

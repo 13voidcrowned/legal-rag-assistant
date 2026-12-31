@@ -1,11 +1,6 @@
 # Legal Document Assistant using Retrieval-Augmented Generation (RAG)
 
-**Capstone Project — Final Submission**  
-- **Department:** Computer Science & Engineering  
-- **Student Name:** Godbole Bhargav Gnanesh  
-- **Roll Number:** 2301201006  
-- **Guide Name:** Ms. Bharati Salimath  
-- **Presentation Date:** 26th June 2026  
+A grounded question-answering assistant over Indian bare acts.
 
 ---
 
@@ -169,7 +164,7 @@ python -m src.ingestion.indexer
 ```
 
 ### 4. Run Automated Evaluation Suite
-To execute all three capstone experiments and update results:
+To execute the evaluation benchmarks and update results:
 ```powershell
 python -m evaluation.evaluate
 ```
@@ -201,7 +196,7 @@ Open your browser at **`http://localhost:5000`**.
    - **Retrieved Statutory Context Inspector**: Expandable top-3 chunks with exact cosine similarity scores.
 2. **⚡ RAG vs BM25 Head-to-Head Tab**:
    - Live side-by-side comparison of dense semantic retrieval vs BM25 keyword search for any user query.
-3. **📊 Capstone Evaluation Dashboard Tab**:
+3. **📊 Evaluation Dashboard Tab**:
    - Full visualization of Experiments 1, 2, and 3 with metric scorecards, comparative dataframes, and analytical takeaways.
 4. **📖 Bare Acts Corpus Explorer Tab**:
    - Search and browse all 628 parsed legal sections from IT Act and BNS.
