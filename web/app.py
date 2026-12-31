@@ -45,6 +45,8 @@ if not FLASK_SECRET_KEY:
     print("[!] FLASK_SECRET_KEY not set; using an ephemeral key (sessions reset on restart). Set it in production.")
 
 app.secret_key = FLASK_SECRET_KEY
+app.config["TEMPLATES_AUTO_RELOAD"] = True
+app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 0
 app.config["MAX_CONTENT_LENGTH"] = 1 * 1024 * 1024  # 1 MB maximum payload limit
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"

@@ -187,6 +187,17 @@ function initQueryAssistant() {
     }
   };
 
+  const scrollToMessage = (messageEl) => {
+    if (!chatScroll || !messageEl) return;
+    requestAnimationFrame(() => {
+      const top = messageEl.getBoundingClientRect().top
+        - chatScroll.getBoundingClientRect().top
+        + chatScroll.scrollTop
+        - 16;
+      chatScroll.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
+    });
+  };
+
   const appendMessage = (role, html) => {
     const message = document.createElement('div');
     message.className = `message message-${role}`;
@@ -262,6 +273,7 @@ function initQueryAssistant() {
       }
 
       assistantMessage.innerHTML = `<div class="assistant-content">${buildAssistantResultHtml(data)}</div>`;
+      scrollToMessage(assistantMessage);
     } catch (err) {
       assistantMessage.innerHTML = `
         <div class="assistant-content">
@@ -271,9 +283,9 @@ function initQueryAssistant() {
           </div>
         </div>
       `;
+      scrollToMessage(assistantMessage);
     } finally {
       searchBtn.disabled = false;
-      scrollToBottom();
     }
   };
 
@@ -387,9 +399,8 @@ function buildAssistantResultHtml(data) {
     `;
 
     chunks.forEach((c, idx) => {
-      const openClass = idx === 0 ? 'open' : '';
       html += `
-        <div class="chunk-card ${openClass}">
+        <div class="chunk-card">
           <div class="chunk-header">
             <div class="chunk-title-wrap">
               <span class="chunk-badge">#${idx + 1}</span>
