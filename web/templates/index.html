@@ -11,46 +11,63 @@
 <body>
 
   <header class="app-navbar">
-    <div class="brand-wrapper">
-      <div class="brand-logo" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3v18"></path>
-          <path d="M5 7h14"></path>
-          <path d="M7 7l-3 6a3 3 0 0 0 6 0L7 7z"></path>
-          <path d="M17 7l-3 6a3 3 0 0 0 6 0l-3-6z"></path>
-          <path d="M8 21h8"></path>
-        </svg>
+    <div class="navbar-inner">
+      <div class="brand-wrapper">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18"></path>
+            <path d="M5 7h14"></path>
+            <path d="M7 7l-3 6a3 3 0 0 0 6 0L7 7z"></path>
+            <path d="M17 7l-3 6a3 3 0 0 0 6 0l-3-6z"></path>
+            <path d="M8 21h8"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Legal Document Assistant</h1>
+          <p class="brand-subtitle">Grounded answers from Indian bare acts — IT Act, 2000 &amp; Bharatiya Nyaya Sanhita, 2023</p>
+        </div>
       </div>
-      <div>
-        <h1 class="brand-title">Legal Document Assistant</h1>
-        <p class="brand-subtitle">Grounded answers from Indian bare acts — IT Act, 2000 &amp; Bharatiya Nyaya Sanhita, 2023</p>
-      </div>
-    </div>
-    <div class="nav-status">
-      <div class="status-pill" title="Index and model status">
-        <span class="status-dot" id="status-dot"></span>
-        <span id="status-text">Index loaded ({{ manifest.get('total_chunks', 0) }} sections)</span>
+      <div class="nav-status">
+        <div class="status-pill" title="Index and model status">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="status-text">Index loaded ({{ manifest.get('total_chunks', 0) }} sections)</span>
+        </div>
       </div>
     </div>
   </header>
 
-  <nav class="tabs-bar" role="tablist" aria-label="Workspace sections">
-    <button class="tab-btn active" data-tab="tab-assistant" role="tab" id="tab-btn-assistant">Ask</button>
-    <button class="tab-btn" data-tab="tab-compare" role="tab" id="tab-btn-compare">Compare retrieval</button>
-    <button class="tab-btn" data-tab="tab-eval" role="tab" id="tab-btn-eval">Evaluation</button>
-    <button class="tab-btn" data-tab="tab-corpus" role="tab" id="tab-btn-corpus">Corpus explorer</button>
-  </nav>
-
   <main class="app-main">
+
+    <nav class="tabs-bar" role="tablist" aria-label="Workspace sections">
+      <button class="tab-btn active" data-tab="tab-assistant" role="tab" id="tab-btn-assistant">Ask</button>
+      <button class="tab-btn" data-tab="tab-compare" role="tab" id="tab-btn-compare">Compare retrieval</button>
+      <button class="tab-btn" data-tab="tab-eval" role="tab" id="tab-btn-eval">Evaluation</button>
+      <button class="tab-btn" data-tab="tab-corpus" role="tab" id="tab-btn-corpus">Corpus explorer</button>
+    </nav>
 
     <!-- Ask -->
     <section id="tab-assistant" class="tab-content active" role="tabpanel">
-      <div class="grid-assistant">
+      <div class="card ask-card">
+        <div class="ask-head">
+          <h2 class="ask-title">Ask a legal question</h2>
+          <p class="ask-subtitle">
+            The assistant retrieves the most relevant statutory sections and only generates an answer when retrieval confidence is high enough.
+          </p>
+        </div>
 
-        <aside class="card card-sidebar">
-          <h2 class="card-title">Search settings</h2>
+        <div class="search-box-wrapper">
+          <input
+            type="text"
+            id="user-query"
+            class="search-input"
+            placeholder="Ask a legal question in plain English, e.g. What is the punishment for identity theft?"
+            autocomplete="off"
+          >
+          <button id="btn-search" class="btn-primary">Search</button>
+        </div>
 
-          <div class="form-group">
+        <div class="settings-bar">
+          <div class="setting">
             <label class="form-label" for="act-filter">Act</label>
             <select id="act-filter" class="form-select">
               <option value="All">All bare acts</option>
@@ -59,7 +76,7 @@
             </select>
           </div>
 
-          <div class="form-group">
+          <div class="setting">
             <label class="form-label" for="llm-provider">Answer engine</label>
             <select id="llm-provider" class="form-select">
               <option value="ollama">Local Ollama (llama3.2)</option>
@@ -67,45 +84,21 @@
                 Groq Cloud (Llama 3.3 70B){% if not groq_configured %} — not configured{% endif %}
               </option>
             </select>
-            <p class="field-hint">
-              {% if groq_configured %}
-              <span class="hint-dot ok"></span> Groq API is configured on the server.
-              {% else %}
-              <span class="hint-dot"></span> Using the local Ollama engine.
-              {% endif %}
-            </p>
           </div>
 
-          <div class="form-group">
+          <div class="setting">
             <div class="label-row">
               <label class="form-label" for="threshold-slider">Confidence threshold</label>
               <span id="threshold-val" class="slider-val">0.55</span>
             </div>
-            <div class="slider-container">
-              <input type="range" id="threshold-slider" min="0.30" max="0.85" step="0.05" value="0.55">
-            </div>
-            <p class="field-hint">
-              Queries scoring below this similarity threshold are rejected instead of being sent to the language model.
-            </p>
+            <input type="range" id="threshold-slider" min="0.30" max="0.85" step="0.05" value="0.55">
           </div>
-        </aside>
+        </div>
+        <p class="settings-note">
+          Queries scoring below the confidence threshold are rejected instead of being sent to the language model.
+        </p>
 
-        <div class="assistant-panel">
-          <div class="search-container">
-            <div class="search-box-wrapper">
-              <input
-                type="text"
-                id="user-query"
-                class="search-input"
-                placeholder="Ask a legal question in plain English, e.g. What is the punishment for identity theft?"
-                autocomplete="off"
-              >
-              <button id="btn-search" class="btn-primary">
-                <span>Search</span>
-              </button>
-            </div>
-          </div>
-
+        <div class="example-block">
           <div class="chips-label">Example questions</div>
           <div class="chips-wrapper">
             <button class="chip-btn" data-query="What is the punishment for cheating by personation using a computer resource?">
@@ -124,17 +117,16 @@
               Pizza recipe (hallucination test)
             </button>
           </div>
-
-          <div id="assistant-results">
-            <div class="result-placeholder">
-              <h3 class="placeholder-title">Ask a question to get started</h3>
-              <p class="placeholder-text">
-                The assistant retrieves the most relevant statutory sections from the FAISS index and only generates an answer when retrieval confidence is high enough.
-              </p>
-            </div>
-          </div>
         </div>
+      </div>
 
+      <div id="assistant-results">
+        <div class="result-placeholder">
+          <h3 class="placeholder-title">Results will appear here</h3>
+          <p class="placeholder-text">
+            Ask a question above, or pick one of the example questions to see grounded answers with verified statutory citations.
+          </p>
+        </div>
       </div>
     </section>
 
